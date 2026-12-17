@@ -10,6 +10,20 @@
 *.userosscache
 *.sln.docstates
 *.env
+.env.*
+!.env.example
+*.env.local
+appsettings.[Ll]ocal.json
+appsettings.*.[Ll]ocal.json
+appsettings.Development.json
+*.local.json
+secrets.json
+.secrets/
+secrets/
+*.key
+*.pem
+*.pfx
+*.p12
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs

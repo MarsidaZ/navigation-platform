@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../LayerReferenceTests.cs" Link="LayerReferenceTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Identity/Navigation.Identity.Domain/Navigation.Identity.Domain.csproj" />
+    <ProjectReference Include="../../src/Identity/Navigation.Identity.Application/Navigation.Identity.Application.csproj" />
+  </ItemGroup>
+</Project>

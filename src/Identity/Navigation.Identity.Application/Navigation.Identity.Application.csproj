@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Navigation.Identity.Domain/Navigation.Identity.Domain.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/Navigation.Contracts/Navigation.Contracts.csproj" />
+  </ItemGroup>
+</Project>
