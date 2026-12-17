@@ -19,3 +19,6 @@ dotnet_sort_system_directives_first = true
 dotnet_diagnostic.SA1633.severity = none
 dotnet_diagnostic.SA1600.severity = none
 dotnet_diagnostic.SA1200.severity = none
+
+[**/Migrations/*.cs]
+generated_code = true
