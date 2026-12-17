@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../Navigation.Journeys.Application/Navigation.Journeys.Application.csproj" />
+    <ProjectReference Include="../Navigation.Journeys.Infrastructure/Navigation.Journeys.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,91 @@
+x-host-health: &host-health
+  test:
+    - CMD
+    - bash
+    - -ec
+    - |
+      exec 3<>/dev/tcp/127.0.0.1/8080
+      printf 'GET /readyz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
+      read -r protocol status rest <&3
+      test "$$status" = 200
+  interval: 10s
+  timeout: 5s
+  retries: 5
+  start_period: 10s
+
+x-service: &service
+  healthcheck: *host-health
+  depends_on:
+    postgres:
+      condition: service_healthy
+    rabbitmq:
+      condition: service_started
+
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:5433:5432"
+    image: postgres:17-alpine@sha256:af0fdbc877fc571fd90e131fc083cd84b6ab35e2123a34192592c016cffb8428
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      IDENTITY_DB_PASSWORD: ${IDENTITY_DB_PASSWORD:?Set IDENTITY_DB_PASSWORD}
+      JOURNEYS_DB_PASSWORD: ${JOURNEYS_DB_PASSWORD:?Set JOURNEYS_DB_PASSWORD}
+      REWARDS_DB_PASSWORD: ${REWARDS_DB_PASSWORD:?Set REWARDS_DB_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init-databases.sh:/docker-entrypoint-initdb.d/01-databases.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d postgres"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine@sha256:edcee80e7b2a6c010fcd8b243e3b70b92fa1f2785abcaac73d54cee3f2028d3b
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: navigation
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+      start_period: 15s
+
+  identity:
+    <<: *service
+    build:
+      context: .
+      dockerfile: src/Identity/Navigation.Identity.Api/Dockerfile
+
+  journeys:
+    <<: *service
+    build:
+      context: .
+      dockerfile: src/Journeys/Navigation.Journeys.Api/Dockerfile
+
+  rewards:
+    <<: *service
+    build:
+      context: .
+      dockerfile: src/Rewards/Navigation.Rewards.Worker/Dockerfile
+
+  gateway:
+    build:
+      context: .
+      dockerfile: src/Gateway/Navigation.Gateway/Dockerfile
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8080}:8080"
+    depends_on:
+      identity:
+        condition: service_healthy
+      journeys:
+        condition: service_healthy
+    healthcheck: *host-health
+
+volumes:
+  postgres-data:
+  rabbitmq-data:

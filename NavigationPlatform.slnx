@@ -1,0 +1,32 @@
+<Solution>
+  <Folder Name="/src/Gateway/">
+    <Project Path="src/Gateway/Navigation.Gateway/Navigation.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/Navigation.Contracts/Navigation.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/src/Identity/">
+    <Project Path="src/Identity/Navigation.Identity.Domain/Navigation.Identity.Domain.csproj" />
+    <Project Path="src/Identity/Navigation.Identity.Application/Navigation.Identity.Application.csproj" />
+    <Project Path="src/Identity/Navigation.Identity.Infrastructure/Navigation.Identity.Infrastructure.csproj" />
+    <Project Path="src/Identity/Navigation.Identity.Api/Navigation.Identity.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Journeys/">
+    <Project Path="src/Journeys/Navigation.Journeys.Domain/Navigation.Journeys.Domain.csproj" />
+    <Project Path="src/Journeys/Navigation.Journeys.Application/Navigation.Journeys.Application.csproj" />
+    <Project Path="src/Journeys/Navigation.Journeys.Infrastructure/Navigation.Journeys.Infrastructure.csproj" />
+    <Project Path="src/Journeys/Navigation.Journeys.Api/Navigation.Journeys.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Rewards/">
+    <Project Path="src/Rewards/Navigation.Rewards.Domain/Navigation.Rewards.Domain.csproj" />
+    <Project Path="src/Rewards/Navigation.Rewards.Application/Navigation.Rewards.Application.csproj" />
+    <Project Path="src/Rewards/Navigation.Rewards.Infrastructure/Navigation.Rewards.Infrastructure.csproj" />
+    <Project Path="src/Rewards/Navigation.Rewards.Worker/Navigation.Rewards.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Navigation.Identity.UnitTests/Navigation.Identity.UnitTests.csproj" />
+    <Project Path="tests/Navigation.Journeys.UnitTests/Navigation.Journeys.UnitTests.csproj" />
+    <Project Path="tests/Navigation.Rewards.UnitTests/Navigation.Rewards.UnitTests.csproj" />
+    <Project Path="tests/Navigation.IntegrationTests/Navigation.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

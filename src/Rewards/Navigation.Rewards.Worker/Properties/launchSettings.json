@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Navigation.Rewards.Worker": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:64620;http://localhost:64626"
+    }
+  }
+}
