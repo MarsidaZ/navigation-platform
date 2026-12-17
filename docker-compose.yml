@@ -23,6 +23,8 @@ x-service: &service
 
 services:
   postgres:
+    ports:
+      - "127.0.0.1:5433:5432"
     image: postgres:17-alpine@sha256:af0fdbc877fc571fd90e131fc083cd84b6ab35e2123a34192592c016cffb8428
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
