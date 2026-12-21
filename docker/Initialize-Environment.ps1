@@ -1,15 +1,48 @@
-param([switch]$AddIdentity)
+param([switch]$AddIdentity, [switch]$AddJourneys)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $target = Join-Path $root '.env'
 $template = Get-Content -LiteralPath (Join-Path $root '.env.example')
+if ($AddIdentity -and $AddJourneys) {
+    throw 'Choose one upgrade mode at a time.'
+}
+
+function Get-IdentityPublicKey([string]$encoded) {
+    $bytes = [Convert]::FromBase64String($encoded)
+    if ($PSVersionTable.PSEdition -eq 'Core') {
+        $rsa = [System.Security.Cryptography.RSA]::Create()
+        $read = 0
+        $rsa.ImportPkcs8PrivateKey($bytes, [ref]$read)
+    }
+    else {
+        $key = [System.Security.Cryptography.CngKey]::Import($bytes, [System.Security.Cryptography.CngKeyBlobFormat]::Pkcs8PrivateBlob)
+        $rsa = [System.Security.Cryptography.RSACng]::new($key)
+        $key.Dispose()
+    }
+    try {
+        $public = $rsa.ExportParameters($false)
+        $modulus = [Convert]::ToBase64String($public.Modulus).TrimEnd('=').Replace('+','-').Replace('/','_')
+        $exponent = [Convert]::ToBase64String($public.Exponent).TrimEnd('=').Replace('+','-').Replace('/','_')
+        return (ConvertTo-Json -Compress -InputObject @{ kty = 'RSA'; n = $modulus; e = $exponent })
+    }
+    finally { $rsa.Dispose() }
+}
+
+if ($AddJourneys) {
+    $existing = Get-Content -LiteralPath $target
+    if ($existing -match '^\s*IDENTITY_PUBLIC_KEY\s*=') {
+        throw 'Identity public key already configured. Existing settings were left untouched.'
+    }
+    $signingKey = (($existing -match '^IDENTITY_SIGNING_KEY=') -split '=', 2)[1]
+    $template = @('IDENTITY_PUBLIC_KEY=')
+}
 if ($AddIdentity) {
     $existing = Get-Content -LiteralPath $target
     if ($existing -match '^\s*IDENTITY_(ADMIN_EMAIL|ADMIN_PASSWORD|SIGNING_KEY|SERVICE_KEY)\s*=') {
         throw 'Identity settings already present. Existing credentials were left untouched.'
     }
-    $template = $template | Where-Object { $_ -match '^IDENTITY_(ADMIN_EMAIL|ADMIN_PASSWORD|SIGNING_KEY|SERVICE_KEY)=' }
+    $template = $template | Where-Object { $_ -match '^IDENTITY_(ADMIN_EMAIL|ADMIN_PASSWORD|SIGNING_KEY|SERVICE_KEY|PUBLIC_KEY)=' }
 }
 
 function New-IdentitySigningKey {
@@ -23,7 +56,9 @@ function New-IdentitySigningKey {
     $options = New-Object System.Security.Cryptography.CngKeyCreationParameters
     $options.ExportPolicy = [System.Security.Cryptography.CngExportPolicies]::AllowPlaintextExport
     $options.Parameters.Add([System.Security.Cryptography.CngProperty]::new('Length', [BitConverter]::GetBytes(3072), 0))
-    $key = [System.Security.Cryptography.CngKey]::Create([System.Security.Cryptography.CngAlgorithm]::Rsa, $null, $options)
+    # Pass a true null string to CNG. Windows PowerShell coerces $null to an empty key name.
+    $noName = [System.Management.Automation.Language.NullString]::Value
+    $key = [System.Security.Cryptography.CngKey]::Create([System.Security.Cryptography.CngAlgorithm]::Rsa, $noName, $options)
     try { return [Convert]::ToBase64String($key.Export([System.Security.Cryptography.CngKeyBlobFormat]::Pkcs8PrivateBlob)) }
     finally { $key.Dispose() }
 }
@@ -35,7 +70,11 @@ try {
             $line + 'admin@navigation.invalid'
         }
         elseif ($line -eq 'IDENTITY_SIGNING_KEY=') {
-            $line + (New-IdentitySigningKey)
+            $signingKey = New-IdentitySigningKey
+            $line + $signingKey
+        }
+        elseif ($line -eq 'IDENTITY_PUBLIC_KEY=') {
+            $line + "'" + (Get-IdentityPublicKey $signingKey) + "'"
         }
         elseif ($line -match '(_PASSWORD|_SERVICE_KEY)=$') {
             $bytes = New-Object byte[] 32
@@ -51,7 +90,7 @@ try {
     }
 
     $mode = [System.IO.FileMode]::CreateNew
-    if ($AddIdentity) {
+    if ($AddIdentity -or $AddJourneys) {
         $mode = [System.IO.FileMode]::Append
         $lines = @('') + $lines
     }

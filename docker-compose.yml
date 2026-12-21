@@ -13,6 +13,11 @@ x-host-health: &host-health
   retries: 5
   start_period: 10s
 
+x-broker: &broker
+  RabbitMQ__Host: rabbitmq
+  RabbitMQ__Username: navigation
+  RabbitMQ__Password: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD}
+
 x-service: &service
   healthcheck: *host-health
   depends_on:
@@ -58,6 +63,7 @@ services:
   identity:
     <<: *service
     environment:
+      <<: *broker
       ConnectionStrings__Identity: "Host=postgres;Database=identity_db;Username=identity_app;Password=${IDENTITY_DB_PASSWORD:?Set IDENTITY_DB_PASSWORD}"
       Identity__AdminEmail: ${IDENTITY_ADMIN_EMAIL:?Set IDENTITY_ADMIN_EMAIL}
       Identity__AdminPassword: ${IDENTITY_ADMIN_PASSWORD:?Set IDENTITY_ADMIN_PASSWORD}
@@ -69,12 +75,22 @@ services:
 
   journeys:
     <<: *service
+    environment:
+      <<: *broker
+      ConnectionStrings__Journeys: "Host=postgres;Database=journey_db;Username=journeys_app;Password=${JOURNEYS_DB_PASSWORD:?Set JOURNEYS_DB_PASSWORD}"
+      Identity__Address: http://identity:8080/
+      PublicLinks__BaseUrl: "http://127.0.0.1:${GATEWAY_PORT:-8080}"
+      Identity__PublicKey: ${IDENTITY_PUBLIC_KEY:?Run Initialize-Environment.ps1 -AddJourneys}
+      Identity__ServiceKey: ${IDENTITY_SERVICE_KEY:?Set IDENTITY_SERVICE_KEY}
     build:
       context: .
       dockerfile: src/Journeys/Navigation.Journeys.Api/Dockerfile
 
   rewards:
     <<: *service
+    environment:
+      <<: *broker
+      ConnectionStrings__Rewards: "Host=postgres;Database=rewards_db;Username=rewards_app;Password=${REWARDS_DB_PASSWORD:?Set REWARDS_DB_PASSWORD}"
     build:
       context: .
       dockerfile: src/Rewards/Navigation.Rewards.Worker/Dockerfile
