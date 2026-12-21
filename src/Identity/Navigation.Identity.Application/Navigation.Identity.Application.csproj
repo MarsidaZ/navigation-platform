@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation" />
     <ProjectReference Include="../Navigation.Identity.Domain/Navigation.Identity.Domain.csproj" />
     <ProjectReference Include="../../BuildingBlocks/Navigation.Contracts/Navigation.Contracts.csproj" />
   </ItemGroup>

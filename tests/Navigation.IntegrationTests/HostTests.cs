@@ -7,17 +7,16 @@ using Yarp.ReverseProxy.Configuration;
 
 namespace Navigation.IntegrationTests;
 
-public sealed class HostTests
+[Collection("Identity")]
+public sealed class HostTests(IdentityFixture identity)
 {
     [Fact]
     public async Task HostsReportHealthAndGatewayChecksBothApis()
     {
-        await using var identity = new WebApplicationFactory<Identity.Api.Program>();
         await using var journeys = new WebApplicationFactory<Journeys.Api.Program>();
         await using var rewards = new WebApplicationFactory<Rewards.Worker.Program>();
-        identity.UseKestrel(0);
         journeys.UseKestrel(0);
-        using var identityClient = identity.CreateClient();
+        var identityClient = identity.Client;
         using var journeysClient = journeys.CreateClient();
         using var rewardsClient = rewards.CreateClient();
         await using var gateway = new WebApplicationFactory<Gateway.Program>()
@@ -42,7 +41,8 @@ public sealed class HostTests
         using var gatewayClient = gateway.CreateClient();
         var proxy = gateway.Services.GetRequiredService<IProxyConfigProvider>().GetConfig();
         var routes = proxy.Routes.ToDictionary(route => route.Match.Path!, route => route.ClusterId);
-        Assert.Equal(6, routes.Count);
+        Assert.Equal(7, routes.Count);
+        Assert.Equal("identity", routes["/api/auth/login"]);
         Assert.Equal("identity", routes["/api/auth/{**rest}"]);
         Assert.Equal("identity", routes["/admin/users/{**rest}"]);
         Assert.Equal("journeys", routes["/api/journeys/{**rest}"]);

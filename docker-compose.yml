@@ -57,6 +57,12 @@ services:
 
   identity:
     <<: *service
+    environment:
+      ConnectionStrings__Identity: "Host=postgres;Database=identity_db;Username=identity_app;Password=${IDENTITY_DB_PASSWORD:?Set IDENTITY_DB_PASSWORD}"
+      Identity__AdminEmail: ${IDENTITY_ADMIN_EMAIL:?Set IDENTITY_ADMIN_EMAIL}
+      Identity__AdminPassword: ${IDENTITY_ADMIN_PASSWORD:?Set IDENTITY_ADMIN_PASSWORD}
+      Identity__SigningKey: ${IDENTITY_SIGNING_KEY:?Set IDENTITY_SIGNING_KEY}
+      Identity__ServiceKey: ${IDENTITY_SERVICE_KEY:?Set IDENTITY_SERVICE_KEY}
     build:
       context: .
       dockerfile: src/Identity/Navigation.Identity.Api/Dockerfile
