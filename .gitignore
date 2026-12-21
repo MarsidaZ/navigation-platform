@@ -25,6 +25,12 @@ secrets/
 *.pfx
 *.p12
 
+# Keep local Postman exports private except for the shared collection.
+/NavigationPlatform-*-Plan.md
+.postman/
+*.postman_*.json
+!/postman/Navigation Platform.postman_collection.json
+
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 
