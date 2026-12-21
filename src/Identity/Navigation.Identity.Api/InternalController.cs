@@ -5,6 +5,7 @@ using Navigation.Identity.Application;
 namespace Navigation.Identity.Api;
 
 [ApiController]
+[ApiExplorerSettings(IgnoreApi = true)]
 [ServiceFilter<ServiceKeyFilter>]
 [Route("internal")]
 [ResponseCache(NoStore = true)]
@@ -13,7 +14,7 @@ public sealed class InternalController(IIdentityStore store, TimeProvider clock)
     [HttpPost("sessions/validate")]
     public async Task<IActionResult> ValidateSessionAsync(SessionCheck input, CancellationToken cancellationToken)
     {
-        var valid = await store.IsActiveAsync(input.UserId, input.SessionId, clock.GetUtcNow(), cancellationToken);
+        var valid = await store.IsSessionActiveAsync(input.UserId, input.SessionId, clock.GetUtcNow(), cancellationToken);
         return this.Ok(new { valid });
     }
 
@@ -25,7 +26,7 @@ public sealed class InternalController(IIdentityStore store, TimeProvider clock)
             return this.BadRequest();
         }
 
-        var valid = await store.AllActiveAsync(input.UserIds, cancellationToken);
+        var valid = await store.AreAllUsersActiveAsync(input.UserIds, cancellationToken);
         return this.Ok(new { valid });
     }
 }

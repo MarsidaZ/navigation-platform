@@ -42,7 +42,7 @@ internal static class BearerAuthentication
         var clock = services.GetRequiredService<TimeProvider>();
         if (!Guid.TryParse(context.Principal?.FindFirst("sub")?.Value, out var userId)
             || !Guid.TryParse(context.Principal?.FindFirst("sid")?.Value, out var sessionId)
-            || !await store.IsActiveAsync(userId, sessionId, clock.GetUtcNow(), context.HttpContext.RequestAborted))
+            || !await store.IsSessionActiveAsync(userId, sessionId, clock.GetUtcNow(), context.HttpContext.RequestAborted))
         {
             context.Fail("Invalid or revoked session.");
         }

@@ -7,7 +7,7 @@ namespace Navigation.Identity.UnitTests;
 public sealed class AccountTests
 {
     [Fact]
-    public void SessionExpiresAtFifteenMinutesAndRevocationIsFinal()
+    public void SessionExpiryAndRevocation()
     {
         var now = DateTimeOffset.UtcNow;
         var session = new Session(Guid.NewGuid(), now);
@@ -26,23 +26,26 @@ public sealed class AccountTests
     [InlineData(AccountStatus.Active, AccountStatus.Suspended, true)]
     [InlineData(AccountStatus.Active, AccountStatus.Deactivated, true)]
     [InlineData(AccountStatus.Deactivated, AccountStatus.Active, false)]
-    public void StatusTransitionRecordsActorAndRevocationPolicy(AccountStatus previous, AccountStatus next, bool revoke)
+    public void StatusChangeSetsRevocationPolicy(
+        AccountStatus previousStatus,
+        AccountStatus newStatus,
+        bool shouldRevokeSessions)
     {
-        var id = Guid.NewGuid();
-        var actor = Guid.NewGuid();
+        var userId = Guid.NewGuid();
+        var actorId = Guid.NewGuid();
         var now = DateTimeOffset.UtcNow;
-        var change = UserStatusAudit.ForChange(id, actor, previous, next, now);
-        Assert.NotNull(change);
-        Assert.Equal(revoke, change.RevokesSessions);
-        Assert.Equal(actor, change.ActorId);
-        Assert.Equal(id, change.UserId);
-        Assert.Equal(previous, change.PreviousStatus);
-        Assert.Equal(next, change.NewStatus);
-        Assert.Null(UserStatusAudit.ForChange(id, actor, next, next, now));
+        var audit = UserStatusAudit.CreateIfChanged(userId, actorId, previousStatus, newStatus, now);
+        Assert.NotNull(audit);
+        Assert.Equal(shouldRevokeSessions, audit.RevokesSessions);
+        Assert.Equal(actorId, audit.ActorId);
+        Assert.Equal(userId, audit.UserId);
+        Assert.Equal(previousStatus, audit.PreviousStatus);
+        Assert.Equal(newStatus, audit.NewStatus);
+        Assert.Null(UserStatusAudit.CreateIfChanged(userId, actorId, newStatus, newStatus, now));
     }
 
     [Fact]
-    public void InvalidCredentialsFailBeforeAuthentication()
+    public void RejectsInvalidCredentials()
     {
         var validation = new CredentialsValidator().Validate(new Credentials { Email = "invalid", Password = string.Empty });
         Assert.Contains(validation.Errors, error => error.PropertyName == nameof(Credentials.Email));

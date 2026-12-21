@@ -10,11 +10,13 @@ public sealed record UserStatusAudit(
 {
     public bool RevokesSessions => this.NewStatus != AccountStatus.Active;
 
-    public static UserStatusAudit? ForChange(
+    public static UserStatusAudit? CreateIfChanged(
         Guid userId,
         Guid actorId,
-        AccountStatus previous,
-        AccountStatus next,
+        AccountStatus previousStatus,
+        AccountStatus newStatus,
         DateTimeOffset timestamp) =>
-        previous == next ? null : new(Guid.NewGuid(), userId, actorId, previous, next, timestamp);
+        previousStatus == newStatus
+            ? null
+            : new(Guid.NewGuid(), userId, actorId, previousStatus, newStatus, timestamp);
 }

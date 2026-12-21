@@ -1,13 +1,21 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Navigation.Identity.Application;
+using Navigation.Messaging;
 using Npgsql;
 
 namespace Navigation.Identity.Infrastructure;
 
 public static class IdentityServices
 {
+    public static void AddIdentityMessaging(this IServiceCollection services, IConfiguration configuration) =>
+        RabbitWorker<IdentityDatabase>.Register(services, configuration);
+
+    public static bool IsBrokerReady(IServiceProvider services) =>
+        services.GetService<RabbitWorker<IdentityDatabase>>()?.IsConnected ?? true;
+
     public static void AddIdentityStorage(this IServiceCollection services, string connectionString)
     {
         var connection = new NpgsqlConnectionStringBuilder(connectionString) { IncludeErrorDetail = false };
@@ -30,24 +38,24 @@ public static class IdentityServices
         await database.Database.MigrateAsync();
 
         await using var transaction = await database.Database.BeginTransactionAsync();
-        var roles = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
-        foreach (var name in new[] { "Admin", "User" })
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
+        foreach (var roleName in new[] { "Admin", "User" })
         {
-            if (!await roles.RoleExistsAsync(name))
+            if (!await roleManager.RoleExistsAsync(roleName))
             {
-                EnsureSuccess(await roles.CreateAsync(new IdentityRole<Guid>(name)));
+                EnsureSuccess(await roleManager.CreateAsync(new IdentityRole<Guid>(roleName)));
             }
         }
 
-        var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-        var admin = await users.FindByEmailAsync(adminEmail);
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var admin = await userManager.FindByEmailAsync(adminEmail);
         if (admin is null)
         {
             admin = new ApplicationUser { UserName = adminEmail, Email = adminEmail };
-            EnsureSuccess(await users.CreateAsync(admin, adminPassword));
-            EnsureSuccess(await users.AddToRoleAsync(admin, "Admin"));
+            EnsureSuccess(await userManager.CreateAsync(admin, adminPassword));
+            EnsureSuccess(await userManager.AddToRoleAsync(admin, "Admin"));
         }
-        else if (!await users.IsInRoleAsync(admin, "Admin") || admin.Status != Domain.AccountStatus.Active)
+        else if (!await userManager.IsInRoleAsync(admin, "Admin") || admin.Status != Domain.AccountStatus.Active)
         {
             throw new InvalidOperationException("Seed email is not an active administrator.");
         }

@@ -14,7 +14,7 @@ namespace Navigation.IntegrationTests;
 public sealed class IdentityTests(IdentityFixture fixture)
 {
     [Fact]
-    public async Task RegisterValidatesInputAndEnforcesNormalizedEmailAndUserRole()
+    public async Task RegistrationRejectsDuplicateEmails()
     {
         var email = NewEmail();
         using var weak = await fixture.Client.PostAsJsonAsync("/api/auth/register", new { email, password = "short" });
@@ -39,7 +39,7 @@ public sealed class IdentityTests(IdentityFixture fixture)
     }
 
     [Fact]
-    public async Task LogoutOnlyRevokesCurrentSessionAndCannotBeReplayed()
+    public async Task LogoutRevokesOnlyCurrentSession()
     {
         var email = NewEmail();
         var userId = await this.RegisterAsync(email);
@@ -61,7 +61,7 @@ public sealed class IdentityTests(IdentityFixture fixture)
     [Theory]
     [InlineData("Suspended")]
     [InlineData("Deactivated")]
-    public async Task BlockingRevokesAllSessionsAndWritesOneAuditAndEvent(string status)
+    public async Task BlockingRevokesAllSessions(string status)
     {
         var email = NewEmail();
         var userId = await this.RegisterAsync(email);
@@ -93,7 +93,7 @@ public sealed class IdentityTests(IdentityFixture fixture)
     }
 
     [Fact]
-    public async Task OutboxFailureRollsBackStatusRevocationAndAudit()
+    public async Task OutboxFailureRollsBackStatusChange()
     {
         var email = NewEmail();
         var userId = await this.RegisterAsync(email);
@@ -118,7 +118,7 @@ public sealed class IdentityTests(IdentityFixture fixture)
     }
 
     [Fact]
-    public async Task GatewayLimitsLoginAcrossCaseAndTrailingSlashVariants()
+    public async Task LoginRoutesShareRateLimit()
     {
         await using var gateway = new WebApplicationFactory<Gateway.Program>().WithWebHostBuilder(builder =>
             builder.UseSetting("ReverseProxy:Clusters:identity:Destinations:primary:Address", fixture.Client.BaseAddress!.AbsoluteUri));

@@ -7,7 +7,7 @@ namespace Navigation.Identity.Api;
 
 internal sealed class ServiceKeyFilter : IAuthorizationFilter
 {
-    private readonly byte[] expected;
+    private readonly byte[] expectedKeyHash;
 
     public ServiceKeyFilter(string key)
     {
@@ -16,14 +16,14 @@ internal sealed class ServiceKeyFilter : IAuthorizationFilter
             throw new InvalidOperationException("Service key must contain at least 32 characters.");
         }
 
-        this.expected = SHA256.HashData(Encoding.UTF8.GetBytes(key));
+        this.expectedKeyHash = SHA256.HashData(Encoding.UTF8.GetBytes(key));
     }
 
     public void OnAuthorization(AuthorizationFilterContext context)
     {
-        var header = context.HttpContext.Request.Headers["X-Service-Key"].ToString();
-        var supplied = SHA256.HashData(Encoding.UTF8.GetBytes(header));
-        if (!CryptographicOperations.FixedTimeEquals(supplied, this.expected))
+        var providedKey = context.HttpContext.Request.Headers["X-Service-Key"].ToString();
+        var providedKeyHash = SHA256.HashData(Encoding.UTF8.GetBytes(providedKey));
+        if (!CryptographicOperations.FixedTimeEquals(providedKeyHash, this.expectedKeyHash))
         {
             context.Result = new UnauthorizedResult();
         }

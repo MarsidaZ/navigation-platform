@@ -1,5 +1,6 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.EntityFrameworkCore;
 using Navigation.Identity.Application;
 
 namespace Navigation.Identity.Api;
@@ -14,6 +15,10 @@ internal sealed class AccountExceptionHandler : IExceptionHandler
             response = Results.ValidationProblem(validation.Errors
                 .GroupBy(error => error.PropertyName)
                 .ToDictionary(group => group.Key, group => group.Select(error => error.ErrorMessage).ToArray()));
+        }
+        else if (exception is DbUpdateConcurrencyException)
+        {
+            response = Results.Problem(statusCode: 409, detail: "The account changed during this request.");
         }
         else if (exception is AccountException account)
         {

@@ -10,7 +10,7 @@ namespace Navigation.Identity.Infrastructure;
 
 internal sealed class IdentityStore(
     IdentityDatabase database,
-    UserManager<ApplicationUser> users) : IIdentityStore
+    UserManager<ApplicationUser> userManager) : IIdentityStore
 {
     public async Task<Guid> RegisterAsync(string email, string password, CancellationToken cancellationToken)
     {
@@ -18,20 +18,14 @@ internal sealed class IdentityStore(
         var user = new ApplicationUser { UserName = email, Email = email };
         try
         {
-            var result = await users.CreateAsync(user, password);
-            if (!result.Succeeded)
+            var createResult = await userManager.CreateAsync(user, password);
+            if (!createResult.Succeeded)
             {
-                if (result.Errors.Any(error => error.Code is "DuplicateEmail" or "DuplicateUserName"))
-                {
-                    throw DuplicateEmail();
-                }
-
-                var messages = result.Errors.Where(error => error.Code.StartsWith("Password", StringComparison.Ordinal))
-                    .Select(error => error.Description);
-                throw new AccountException(AccountFailure.InvalidInput, string.Join(" ", messages.DefaultIfEmpty("Invalid email.")));
+                throw RegistrationError(createResult);
             }
 
-            if (!(await users.AddToRoleAsync(user, "User")).Succeeded)
+            var roleResult = await userManager.AddToRoleAsync(user, "User");
+            if (!roleResult.Succeeded)
             {
                 throw new InvalidOperationException("User role assignment failed.");
             }
@@ -48,8 +42,8 @@ internal sealed class IdentityStore(
 
     public async Task<Guid?> VerifyCredentialsAsync(string email, string password)
     {
-        var user = await users.FindByEmailAsync(email);
-        if (user is null || !await users.CheckPasswordAsync(user, password))
+        var user = await userManager.FindByEmailAsync(email);
+        if (user is null || !await userManager.CheckPasswordAsync(user, password))
         {
             return null;
         }
@@ -62,39 +56,41 @@ internal sealed class IdentityStore(
         await using var transaction = await database.Database.BeginTransactionAsync(cancellationToken);
 
         // Refresh the status under the same lock used by an administrator blocking the account.
-        var user = await this.LockUser(session.UserId).AsNoTracking().SingleAsync(cancellationToken);
+        var user = await this.UserForUpdate(session.UserId).AsNoTracking().SingleAsync(cancellationToken);
         if (user.Status != AccountStatus.Active)
         {
             throw new AccountException(AccountFailure.Forbidden, $"Account is {user.Status}.");
         }
 
-        var role = await users.IsInRoleAsync(user, "Admin") ? "Admin" : "User";
+        var role = await userManager.IsInRoleAsync(user, "Admin") ? "Admin" : "User";
         database.Sessions.Add(session);
         await database.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
         return role;
     }
 
-    public async Task RevokeAsync(Guid userId, Guid sessionId, DateTimeOffset now, CancellationToken cancellationToken)
+    public async Task RevokeSessionAsync(
+        Guid userId, Guid sessionId, DateTimeOffset now, CancellationToken cancellationToken)
     {
-        var session = await database.Sessions.SingleAsync(
-            item => item.UserId == userId && item.Id == sessionId, cancellationToken);
-        session.Revoke(now);
+        var sessionToRevoke = await database.Sessions.SingleAsync(
+            session => session.UserId == userId && session.Id == sessionId, cancellationToken);
+        sessionToRevoke.Revoke(now);
         await database.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task<bool> IsActiveAsync(Guid userId, Guid sessionId, DateTimeOffset now, CancellationToken cancellationToken)
+    public async Task<bool> IsSessionActiveAsync(
+        Guid userId, Guid sessionId, DateTimeOffset now, CancellationToken cancellationToken)
     {
-        var session = await (
-            from item in database.Sessions.AsNoTracking()
-            join user in database.Users on item.UserId equals user.Id
-            where item.Id == sessionId && user.Id == userId && user.Status == AccountStatus.Active
-            select item).SingleOrDefaultAsync(cancellationToken);
+        var matchingSession = await (
+            from session in database.Sessions.AsNoTracking()
+            join user in database.Users on session.UserId equals user.Id
+            where session.Id == sessionId && user.Id == userId && user.Status == AccountStatus.Active
+            select session).SingleOrDefaultAsync(cancellationToken);
 
-        return session?.IsValidAt(now) == true;
+        return matchingSession?.IsValidAt(now) == true;
     }
 
-    public async Task<bool> AllActiveAsync(Guid[] userIds, CancellationToken cancellationToken) =>
+    public async Task<bool> AreAllUsersActiveAsync(Guid[] userIds, CancellationToken cancellationToken) =>
         await database.Users.CountAsync(user => userIds.Contains(user.Id) && user.Status == AccountStatus.Active, cancellationToken)
             == userIds.Distinct().Count();
 
@@ -105,15 +101,15 @@ internal sealed class IdentityStore(
         CancellationToken cancellationToken)
     {
         await using var transaction = await database.Database.BeginTransactionAsync(cancellationToken);
-        var user = await this.LockUser(command.UserId).SingleOrDefaultAsync(cancellationToken)
+        var user = await this.UserForUpdate(command.UserId).SingleOrDefaultAsync(cancellationToken)
             ?? throw new AccountException(AccountFailure.NotFound, "User not found.");
 
-        if (await users.IsInRoleAsync(user, "Admin"))
+        if (await userManager.IsInRoleAsync(user, "Admin"))
         {
             throw new AccountException(AccountFailure.Forbidden, "Administrator accounts cannot be modified.");
         }
 
-        var audit = UserStatusAudit.ForChange(user.Id, command.ActorId, user.Status, status, now);
+        var audit = UserStatusAudit.CreateIfChanged(user.Id, command.ActorId, user.Status, status, now);
         if (audit is null)
         {
             return;
@@ -128,15 +124,30 @@ internal sealed class IdentityStore(
         }
 
         database.UserStatusAudits.Add(audit);
-        database.OutboxMessages.Add(CreateMessage(audit, command.CorrelationId));
+        database.OutboxMessages.Add(CreateStatusChangedMessage(audit, command.CorrelationId));
         await database.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
+    }
+
+    private static AccountException RegistrationError(IdentityResult result)
+    {
+        if (result.Errors.Any(error => error.Code is "DuplicateEmail" or "DuplicateUserName"))
+        {
+            return DuplicateEmail();
+        }
+
+        var passwordErrors = result.Errors
+            .Where(error => error.Code.StartsWith("Password", StringComparison.Ordinal))
+            .Select(error => error.Description);
+        return new AccountException(
+            AccountFailure.InvalidInput,
+            string.Join(" ", passwordErrors.DefaultIfEmpty("Invalid email.")));
     }
 
     private static AccountException DuplicateEmail() =>
         new(AccountFailure.DuplicateEmail, "Email is already registered.");
 
-    private static OutboxMessage CreateMessage(UserStatusAudit audit, string correlationId)
+    private static OutboxMessage CreateStatusChangedMessage(UserStatusAudit audit, string correlationId)
     {
         var payload = new UserStatusChanged(
             audit.UserId, audit.PreviousStatus.ToString(), audit.NewStatus.ToString(), audit.Timestamp);
@@ -153,6 +164,6 @@ internal sealed class IdentityStore(
         };
     }
 
-    private IQueryable<ApplicationUser> LockUser(Guid id) =>
-        database.Users.FromSql($"SELECT * FROM \"AspNetUsers\" WHERE \"Id\" = {id} FOR UPDATE");
+    private IQueryable<ApplicationUser> UserForUpdate(Guid userId) =>
+        database.Users.FromSql($"SELECT * FROM \"AspNetUsers\" WHERE \"Id\" = {userId} FOR UPDATE");
 }

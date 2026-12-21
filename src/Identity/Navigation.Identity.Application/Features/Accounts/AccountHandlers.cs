@@ -6,7 +6,7 @@ namespace Navigation.Identity.Application;
 
 public sealed class AccountHandlers(
     IIdentityStore store,
-    ITokenIssuer tokens,
+    ITokenIssuer tokenIssuer,
     CredentialsValidator validator,
     TimeProvider clock) :
     IRequestHandler<Register, Guid>,
@@ -16,25 +16,25 @@ public sealed class AccountHandlers(
 {
     public async Task<Guid> Handle(Register request, CancellationToken cancellationToken)
     {
-        var input = request.Credentials;
-        await validator.ValidateAndThrowAsync(input, cancellationToken);
-        return await store.RegisterAsync(input.Email.Trim(), input.Password, cancellationToken);
+        var credentials = request.Credentials;
+        await validator.ValidateAndThrowAsync(credentials, cancellationToken);
+        return await store.RegisterAsync(credentials.Email.Trim(), credentials.Password, cancellationToken);
     }
 
     public async Task<LoginResult> Handle(Login request, CancellationToken cancellationToken)
     {
-        var input = request.Credentials;
-        await validator.ValidateAndThrowAsync(input, cancellationToken);
-        var userId = await store.VerifyCredentialsAsync(input.Email.Trim(), input.Password)
+        var credentials = request.Credentials;
+        await validator.ValidateAndThrowAsync(credentials, cancellationToken);
+        var userId = await store.VerifyCredentialsAsync(credentials.Email.Trim(), credentials.Password)
             ?? throw new AccountException(AccountFailure.Unauthorized, "Invalid email or password.");
 
         var session = new Session(userId, clock.GetUtcNow());
         var role = await store.StartSessionAsync(session, cancellationToken);
-        return new LoginResult(tokens.Issue(session, role), session.ExpiresAt);
+        return new LoginResult(tokenIssuer.Issue(session, role), session.ExpiresAt);
     }
 
     public Task Handle(Logout request, CancellationToken cancellationToken) =>
-        store.RevokeAsync(request.UserId, request.SessionId, clock.GetUtcNow(), cancellationToken);
+        store.RevokeSessionAsync(request.UserId, request.SessionId, clock.GetUtcNow(), cancellationToken);
 
     public Task Handle(ChangeStatus request, CancellationToken cancellationToken)
     {
