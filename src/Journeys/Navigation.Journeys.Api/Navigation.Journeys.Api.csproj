@@ -1,5 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <ItemGroup>
+    <Compile Include="../../BuildingBlocks/Swagger/*.cs" Link="Swagger/%(Filename)%(Extension)" />
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+    <Compile Include="../../BuildingBlocks/Observability/*.cs" Link="Observability/%(Filename)%(Extension)" />
+    <PackageReference Include="Serilog.AspNetCore" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="../Navigation.Journeys.Application/Navigation.Journeys.Application.csproj" />
     <ProjectReference Include="../Navigation.Journeys.Infrastructure/Navigation.Journeys.Infrastructure.csproj" />
   </ItemGroup>
