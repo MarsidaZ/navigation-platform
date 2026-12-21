@@ -1,0 +1,5138 @@
+{
+  "info": {
+    "_postman_id": "df7ac025-3282-424c-86e4-f6e7e83fcd0d",
+    "name": "Navigation Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health & Diagnostics",
+      "item": [
+        {
+          "name": "Liveness",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/healthz",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "healthz"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Readiness",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/readyz",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "readyz"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Swagger Redirect (302)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/swagger",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "swagger"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Identity OpenAPI",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/swagger/identity/v1/swagger.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "swagger",
+                "identity",
+                "v1",
+                "swagger.json"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Journeys OpenAPI",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/swagger/journeys/v1/swagger.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "swagger",
+                "journeys",
+                "v1",
+                "swagger.json"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register New User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const { userId } = pm.response.json();",
+                  "    pm.collectionVariables.set(\"authUserId\", userId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"{{authEmail}}\",\r\n    \"password\": \"{{authPassword}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"JWT and expiresAt\", () => {",
+                  "        const data = pm.response.json();",
+                  "        pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(Date.parse(data.expiresAt)).to.be.above(Date.now());",
+                  "        pm.collectionVariables.set(\"accessToken\", data.accessToken);",
+                  "        pm.collectionVariables.set(\"expiresAt\", data.expiresAt);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const email = vars.get(\"authEmail\");",
+                  "const password = vars.get(\"authPassword\");",
+                  "for (const key of [\"accessToken\", \"expiresAt\", \"revokedToken\"]) vars.set(key, \"\");",
+                  "if (!email || !password) throw new Error(\"Run Register New User first or configure local auth credentials.\");",
+                  "pm.variables.set(\"loginBody\", JSON.stringify({ email, password }));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{loginBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check Active Session",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"accessToken\");",
+                  "if (!token || !(Date.parse(vars.get(\"expiresAt\")) > Date.now())) {",
+                  "    throw new Error(\"Run the corresponding login request first.\");",
+                  "}",
+                  "pm.variables.set(\"accessToken\", token);",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Invalid Password",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const email = vars.get(\"authEmail\");",
+                  "if (!email) throw new Error(\"Run Register New User first.\");",
+                  "const password = \"Wrong!Aa1-\" + pm.variables.replaceIn(\"{{$guid}}\");",
+                  "pm.variables.set(\"invalidLoginBody\", JSON.stringify({ email, password }));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{invalidLoginBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"accessToken\");",
+                  "if (!token || !(Date.parse(vars.get(\"expiresAt\")) > Date.now())) {",
+                  "    throw new Error(\"Run the corresponding login request first.\");",
+                  "}",
+                  "pm.variables.set(\"accessToken\", token);",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "if (pm.response.code === 204) {",
+                  "    const vars = pm.collectionVariables;",
+                  "    vars.set(\"revokedToken\", vars.get(\"accessToken\"));",
+                  "    vars.set(\"accessToken\", \"\");",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check Token After Logout",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"revokedToken\");",
+                  "if (!token || !(Date.parse(vars.get(\"expiresAt\")) > Date.now())) {",
+                  "    throw new Error(\"Run the corresponding login request first.\");",
+                  "}",
+                  "pm.variables.set(\"revokedToken\", token);",
+                  "if (!pm.collectionVariables.get(\"revokedToken\")) throw new Error(\"Missing revokedToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                  "if (pm.response.code === 401) {",
+                  "    pm.collectionVariables.set(\"revokedToken\", \"\");",
+                  "    pm.collectionVariables.set(\"expiresAt\", \"\");",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{revokedToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout Without Token",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Again (Owner)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"JWT and expiresAt\", () => {",
+                  "        const data = pm.response.json();",
+                  "        pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(Date.parse(data.expiresAt)).to.be.above(Date.now());",
+                  "        pm.collectionVariables.set(\"accessToken\", data.accessToken);",
+                  "        pm.collectionVariables.set(\"expiresAt\", data.expiresAt);",
+                  "    });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const email = vars.get(\"authEmail\");",
+                  "const password = vars.get(\"authPassword\");",
+                  "for (const key of [\"accessToken\", \"expiresAt\", \"revokedToken\"]) vars.set(key, \"\");",
+                  "if (!email || !password) throw new Error(\"Run Register New User first or configure local auth credentials.\");",
+                  "pm.variables.set(\"loginBody\", JSON.stringify({ email, password }));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{loginBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Journeys",
+      "item": [
+        {
+          "name": "Validation",
+          "item": [
+            {
+              "name": "ZeroDistance",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "const token = vars.get(\"accessToken\");",
+                      "if (!token || !(Date.parse(vars.get(\"expiresAt\")) > Date.now())) {",
+                      "    throw new Error(\"Run the corresponding login request first.\");",
+                      "}",
+                      "pm.variables.set(\"accessToken\", token);",
+                      "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      ""
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"startLocation\": \"Tirana\",\n  \"startTime\": \"2025-05-01T08:00:00+02:00\",\n  \"arrivalLocation\": \"Durres\",\n  \"arrivalTime\": \"2025-05-01T09:00:00+02:00\",\n  \"transportationType\": \"Bus\",\n  \"distanceKm\": 0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/journeys",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "journeys"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Arrival Before Departure",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "const token = vars.get(\"accessToken\");",
+                      "if (!token || !(Date.parse(vars.get(\"expiresAt\")) > Date.now())) {",
+                      "    throw new Error(\"Run the corresponding login request first.\");",
+                      "}",
+                      "pm.variables.set(\"accessToken\", token);",
+                      "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      ""
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"startLocation\": \"Tirana\",\n  \"startTime\": \"2025-05-01T08:00:00+02:00\",\n  \"arrivalLocation\": \"Durres\",\n  \"arrivalTime\": \"2025-05-01T07:00:00+02:00\",\n  \"transportationType\": \"Bus\",\n  \"distanceKm\": 38.25\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/journeys",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "journeys"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List Without Token",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      ""
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/journeys",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "journeys"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Create Journey",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"accessToken\");",
+                  "if (!token || !(Date.parse(vars.get(\"expiresAt\")) > Date.now())) {",
+                  "    throw new Error(\"Run the corresponding login request first.\");",
+                  "}",
+                  "pm.variables.set(\"accessToken\", token);",
+                  "for (const key of [\"journeysCreatedId\", \"journeyId\"]) vars.set(key, \"\");",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    pm.test(\"Journey created and its ID saved\", () => {",
+                  "        const row = pm.response.json();",
+                  "        pm.expect(row.id).to.match(/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i);",
+                  "        pm.expect(row.distanceKm).to.eql(30);",
+                  "        pm.collectionVariables.set(\"journeysCreatedId\", row.id);",
+                  "        pm.collectionVariables.set(\"journeyId\", row.id);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startLocation\": \"Tirana\",\n  \"startTime\": \"2026-10-01T10:00:00+02:00\",\n  \"arrivalLocation\": \"Durres\",\n  \"arrivalTime\": \"2026-10-01T12:00:00+02:00\",\n  \"transportationType\": \"Bus\",\n  \"distanceKm\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Journeys",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"accessToken\");",
+                  "if (!token || !(Date.parse(vars.get(\"expiresAt\")) > Date.now())) {",
+                  "    throw new Error(\"Run the corresponding login request first.\");",
+                  "}",
+                  "pm.variables.set(\"accessToken\", token);",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"The created journey is in the list\", () => {",
+                  "        const rows = pm.response.json();",
+                  "        pm.expect(rows).to.be.an(\"array\");",
+                  "        pm.expect(rows.some(row => row.id === pm.collectionVariables.get(\"journeyId\"))).to.eql(true);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Journey by ID",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"accessToken\");",
+                  "if (!token || !(Date.parse(vars.get(\"expiresAt\")) > Date.now())) {",
+                  "    throw new Error(\"Run the corresponding login request first.\");",
+                  "}",
+                  "pm.variables.set(\"accessToken\", token);",
+                  "const id = vars.get(\"journeyId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id || \"\")) throw new Error(\"Missing valid journeyId. Run the preceding setup request.\");",
+                  "pm.variables.set(\"journeyId\", id);",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{journeyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{journeyId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Journey for Deletion",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"accessToken\");",
+                  "if (!token || !(Date.parse(vars.get(\"expiresAt\")) > Date.now())) {",
+                  "    throw new Error(\"Run the corresponding login request first.\");",
+                  "}",
+                  "pm.variables.set(\"accessToken\", token);",
+                  "vars.set(\"deletedJourneyId\", \"\");",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    pm.test(\"Deletion target ID saved\", () => {",
+                  "        const id = pm.response.json().id;",
+                  "        pm.expect(id).to.match(/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i);",
+                  "        pm.expect(id).not.to.eql(pm.collectionVariables.get(\"journeyId\"));",
+                  "        pm.collectionVariables.set(\"deletedJourneyId\", id);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startLocation\": \"Tirana\",\n  \"startTime\": \"2026-10-01T10:00:00+02:00\",\n  \"arrivalLocation\": \"Durres\",\n  \"arrivalTime\": \"2026-10-01T12:00:00+02:00\",\n  \"transportationType\": \"Bus\",\n  \"distanceKm\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Journey",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"accessToken\");",
+                  "if (!token || !(Date.parse(vars.get(\"expiresAt\")) > Date.now())) {",
+                  "    throw new Error(\"Run the corresponding login request first.\");",
+                  "}",
+                  "pm.variables.set(\"accessToken\", token);",
+                  "const id = vars.get(\"deletedJourneyId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id || \"\")) throw new Error(\"Missing valid deletedJourneyId. Run the preceding setup request.\");",
+                  "pm.variables.set(\"deletedJourneyId\", id);",
+                  "if (id === vars.get(\"journeyId\")) throw new Error(\"Do not delete the active sharing journey.\");",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{deletedJourneyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{deletedJourneyId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Deleted Journey",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"accessToken\");",
+                  "if (!token || !(Date.parse(vars.get(\"expiresAt\")) > Date.now())) {",
+                  "    throw new Error(\"Run the corresponding login request first.\");",
+                  "}",
+                  "pm.variables.set(\"accessToken\", token);",
+                  "const id = vars.get(\"deletedJourneyId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id || \"\")) throw new Error(\"Missing valid deletedJourneyId. Run the preceding setup request.\");",
+                  "pm.variables.set(\"deletedJourneyId\", id);",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{deletedJourneyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{deletedJourneyId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Journey Sharing",
+      "item": [
+        {
+          "name": "Validation",
+          "item": [
+            {
+              "name": "Empty Recipient List (Owner)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                      "pm.variables.set(\"accessToken\", vars.get(\"accessToken\") || \"\");",
+                      "const journeyId = vars.get(\"journeyId\");",
+                      "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(journeyId || \"\")) {",
+                      "    throw new Error(\"Run Create Journey or set journeyId to an active journey owned by the test user.\");",
+                      "}",
+                      "pm.variables.set(\"journeyId\", journeyId);",
+                      "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      ""
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/journeys/{{journeyId}}/share",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "journeys",
+                    "{{journeyId}}",
+                    "share"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List Shared Without Token",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      ""
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/journeys/shared",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "journeys",
+                    "shared"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Register Recipient",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "for (const key of [\"recipientEmail\", \"recipientPassword\", \"recipientId\", \"recipientToken\", \"recipientExpiresAt\"]) vars.set(key, \"\");",
+                  "const guid = () => pm.variables.replaceIn(\"{{$guid}}\");",
+                  "const email = \"share-\" + guid() + \"@tests.invalid\";",
+                  "const password = \"Aa1!\" + guid();",
+                  "pm.variables.set(\"recipientRegistrationBody\", JSON.stringify({ email, password }));"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.test(\"HTTP 201 - User created\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    pm.test(\"Test user has a valid ID\", () => {",
+                  "        const { userId } = pm.response.json();",
+                  "        pm.expect(userId).to.match(/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i);",
+                  "        const credentials = JSON.parse(pm.variables.get(\"recipientRegistrationBody\"));",
+                  "        vars.set(\"recipientId\", userId);",
+                  "        vars.set(\"recipientEmail\", credentials.email);",
+                  "        vars.set(\"recipientPassword\", credentials.password);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{recipientRegistrationBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Recipient",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                  "const recipientId = vars.get(\"recipientId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(recipientId || \"\")) {",
+                  "    throw new Error(\"Missing recipientId. Run Register Recipient first.\");",
+                  "}",
+                  "pm.variables.set(\"recipientId\", recipientId);",
+                  "const email = vars.get(\"recipientEmail\");",
+                  "const password = vars.get(\"recipientPassword\");",
+                  "if (!email || !password) throw new Error(\"Run Register Recipient first.\");",
+                  "vars.set(\"recipientToken\", \"\");",
+                  "vars.set(\"recipientExpiresAt\", \"\");",
+                  "pm.variables.set(\"recipientEmail\", email);",
+                  "pm.variables.set(\"recipientPassword\", password);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"Recipient token saved\", () => {",
+                  "        const data = pm.response.json();",
+                  "",
+                  "        pm.expect(data.accessToken)",
+                  "            .to.be.a(\"string\").and.not.empty;",
+                  "",
+                  "        pm.expect(Date.parse(data.expiresAt))",
+                  "            .to.be.above(Date.now());",
+                  "",
+                  "        pm.collectionVariables.set(",
+                  "            \"recipientToken\",",
+                  "            data.accessToken",
+                  "        );",
+                  "",
+                  "        pm.collectionVariables.set(",
+                  "            \"recipientExpiresAt\",",
+                  "            data.expiresAt",
+                  "        );",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{recipientEmail}}\",\n  \"password\": \"{{recipientPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Before Sharing (Recipient)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                  "pm.variables.set(\"recipientToken\", vars.get(\"recipientToken\") || \"\");",
+                  "const journeyId = vars.get(\"journeyId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(journeyId || \"\")) {",
+                  "    throw new Error(\"Create journey\");",
+                  "}",
+                  "pm.variables.set(\"journeyId\", journeyId);",
+                  "if (!pm.collectionVariables.get(\"recipientToken\")) throw new Error(\"Missing recipientToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{recipientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{journeyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{journeyId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Share Journey (Owner)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                  "pm.variables.set(\"accessToken\", vars.get(\"accessToken\") || \"\");",
+                  "const journeyId = vars.get(\"journeyId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(journeyId || \"\")) {",
+                  "    throw new Error(\"Create Journey.\");",
+                  "}",
+                  "pm.variables.set(\"journeyId\", journeyId);",
+                  "const recipientId = vars.get(\"recipientId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(recipientId || \"\")) {",
+                  "    throw new Error(\"Register Recipient.\");",
+                  "}",
+                  "pm.variables.set(\"recipientId\", recipientId);",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  \"{{recipientId}}\"\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{journeyId}}/share",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{journeyId}}",
+                "share"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Shared Journeys (Recipient)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                  "pm.variables.set(\"recipientToken\", vars.get(\"recipientToken\") || \"\");",
+                  "const journeyId = vars.get(\"journeyId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(journeyId || \"\")) {",
+                  "    throw new Error(\"Create Journey\");",
+                  "}",
+                  "pm.variables.set(\"journeyId\", journeyId);",
+                  "if (!pm.collectionVariables.get(\"recipientToken\")) throw new Error(\"Missing recipientToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"Shared journey appears in the recipient feed\", () => {",
+                  "        const items = pm.response.json();",
+                  "        pm.expect(items).to.be.an(\"array\");",
+                  "        pm.expect(items.some(item => item.id === pm.collectionVariables.get(\"journeyId\"))).to.eql(true);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{recipientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/shared",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "shared"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Shared Journey (Recipient)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                  "pm.variables.set(\"recipientToken\", vars.get(\"recipientToken\") || \"\");",
+                  "const journeyId = vars.get(\"journeyId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(journeyId || \"\")) {",
+                  "    throw new Error(\"Run Create Journey or set journeyId to an active journey owned by the test user.\");",
+                  "}",
+                  "pm.variables.set(\"journeyId\", journeyId);",
+                  "if (!pm.collectionVariables.get(\"recipientToken\")) throw new Error(\"Missing recipientToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{recipientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{journeyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{journeyId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unshare Journey (Owner)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                  "pm.variables.set(\"accessToken\", vars.get(\"accessToken\") || \"\");",
+                  "const journeyId = vars.get(\"journeyId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(journeyId || \"\")) {",
+                  "    throw new Error(\"Run Create Journey or set journeyId to an active journey owned by the test user.\");",
+                  "}",
+                  "pm.variables.set(\"journeyId\", journeyId);",
+                  "const recipientId = vars.get(\"recipientId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(recipientId || \"\")) {",
+                  "    throw new Error(\"Missing recipientId. Run Register Recipient first.\");",
+                  "}",
+                  "pm.variables.set(\"recipientId\", recipientId);",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{journeyId}}/share/{{recipientId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{journeyId}}",
+                "share",
+                "{{recipientId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "After Unshare (Recipient)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                  "pm.variables.set(\"recipientToken\", vars.get(\"recipientToken\") || \"\");",
+                  "const journeyId = vars.get(\"journeyId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(journeyId || \"\")) {",
+                  "    throw new Error(\"Run Create Journey or set journeyId to an active journey owned by the test user.\");",
+                  "}",
+                  "pm.variables.set(\"journeyId\", journeyId);",
+                  "if (!pm.collectionVariables.get(\"recipientToken\")) throw new Error(\"Missing recipientToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{recipientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{journeyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{journeyId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List After Unshare (Recipient)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                  "pm.variables.set(\"recipientToken\", vars.get(\"recipientToken\") || \"\");",
+                  "const journeyId = vars.get(\"journeyId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(journeyId || \"\")) {",
+                  "    throw new Error(\"Run Create Journey or set journeyId to an active journey owned by the test user.\");",
+                  "}",
+                  "pm.variables.set(\"journeyId\", journeyId);",
+                  "if (!pm.collectionVariables.get(\"recipientToken\")) throw new Error(\"Missing recipientToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"Unshared journey is absent from the recipient feed\", () => {",
+                  "        const items = pm.response.json();",
+                  "        const id = pm.variables.get(\"journeyId\").toLowerCase();",
+                  "        pm.expect(items).to.be.an(\"array\");",
+                  "        pm.expect(items.filter(item => item.id.toLowerCase() === id).length).to.eql(0);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{recipientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/shared",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "shared"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Journey Still Exists (Owner)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                  "pm.variables.set(\"accessToken\", vars.get(\"accessToken\") || \"\");",
+                  "const journeyId = vars.get(\"journeyId\");",
+                  "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(journeyId || \"\")) {",
+                  "    throw new Error(\"Run Create Journey or set journeyId to an active journey owned by the test user.\");",
+                  "}",
+                  "pm.variables.set(\"journeyId\", journeyId);",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"Requested journey is returned\", () => {",
+                  "        pm.expect(pm.response.json().id.toLowerCase()).to.eql(pm.variables.get(\"journeyId\").toLowerCase());",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{journeyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{journeyId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Public Links",
+      "item": [
+        {
+          "name": "Validation",
+          "item": [
+            {
+              "name": "Unknown Link (No Auth)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      ""
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/public/journeys/unknown",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "public",
+                    "journeys",
+                    "unknown"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create Without Token",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                      "const id = (vars.get(\"journeyId\") || \"\").trim().toLowerCase();",
+                      "if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id)) {",
+                      "    throw new Error(\"Set a valid active journeyId or run Create Journey first.\");",
+                      "}",
+                      "pm.variables.set(\"journeyId\", id);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      ""
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/journeys/{{journeyId}}/public-link",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "journeys",
+                    "{{journeyId}}",
+                    "public-link"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Create Public Link (Owner)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                  "const id = (vars.get(\"journeyId\") || \"\").trim().toLowerCase();",
+                  "if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id)) {",
+                  "    throw new Error(\"Set a valid active journeyId or run Create Journey first.\");",
+                  "}",
+                  "pm.variables.set(\"journeyId\", id);",
+                  "pm.variables.set(\"accessToken\", vars.get(\"accessToken\") || \"\");",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const url = pm.response.json().url;",
+                  "    pm.test(\"Response contains a valid public URL\", () => {",
+                  "        pm.expect(/^https?:\\/\\/[^\\s/?#]+(?:\\/[^?#\\s]*)?\\/api\\/public\\/journeys\\/[A-Za-z0-9_-]{43}$/i.test(url || \"\")).to.eql(true);",
+                  "        pm.collectionVariables.set(\"previousPublicLinkUrl\", \"\");",
+                  "        pm.collectionVariables.set(\"publicLinkUrl\", url);",
+                  "        pm.collectionVariables.set(\"publicLinkJourneyId\", pm.variables.get(\"journeyId\"));",
+                  "        pm.collectionVariables.set(\"revokedPublicLinkUrl\", \"\");",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{journeyId}}/public-link",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{journeyId}}",
+                "public-link"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Open Public Link (No Auth)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const url = pm.collectionVariables.get(\"publicLinkUrl\");",
+                  "if (!/^https?:\\/\\/[^\\s/?#]+(?:\\/[^?#\\s]*)?\\/api\\/public\\/journeys\\/[A-Za-z0-9_-]{43}$/i.test(url || \"\")) throw new Error(\"Create a public link first.\");",
+                  "pm.variables.set(\"publicLinkUrl\", url);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"Response contains exactly the six public fields, without id or userId\", () => {",
+                  "        const dto = pm.response.json();",
+                  "        const fields = [\"startLocation\", \"startTime\", \"arrivalLocation\", \"arrivalTime\", \"transportationType\", \"distanceKm\"];",
+                  "        pm.expect(Object.keys(dto).sort()).to.eql(fields.sort());",
+                  "        pm.expect(dto.distanceKm).to.be.above(0);",
+                  "    });",
+                  "    pm.test(\"Public response must not be cached\", () => {",
+                  "        pm.expect(pm.response.headers.get(\"Cache-Control\") || \"\").to.include(\"no-store\");",
+                  "    });",
+                  "    pm.test(\"Referrer-Policy is no-referrer\", () => {",
+                  "        pm.expect(pm.response.headers.get(\"Referrer-Policy\")).to.eql(\"no-referrer\");",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{publicLinkUrl}}",
+              "host": [
+                "{{publicLinkUrl}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Replace Public Link (Owner)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                  "const id = (vars.get(\"journeyId\") || \"\").trim().toLowerCase();",
+                  "if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id)) {",
+                  "    throw new Error(\"Set a valid active journeyId or run Create Journey first.\");",
+                  "}",
+                  "pm.variables.set(\"journeyId\", id);",
+                  "pm.variables.set(\"accessToken\", vars.get(\"accessToken\") || \"\");",
+                  "if (vars.get(\"publicLinkJourneyId\") !== id || !vars.get(\"publicLinkUrl\")) {",
+                  "    throw new Error(\"No active link for this journey. Run Create Public Link first.\");",
+                  "}",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    const url = pm.response.json().url;",
+                  "    pm.test(\"Response contains a valid public URL\", () => {",
+                  "        pm.expect(/^https?:\\/\\/[^\\s/?#]+(?:\\/[^?#\\s]*)?\\/api\\/public\\/journeys\\/[A-Za-z0-9_-]{43}$/i.test(url || \"\")).to.eql(true);",
+                  "        pm.expect(url !== pm.collectionVariables.get(\"publicLinkUrl\")).to.eql(true);",
+                  "        pm.collectionVariables.set(\"previousPublicLinkUrl\", pm.collectionVariables.get(\"publicLinkUrl\"));",
+                  "        pm.collectionVariables.set(\"publicLinkUrl\", url);",
+                  "        pm.collectionVariables.set(\"publicLinkJourneyId\", pm.variables.get(\"journeyId\"));",
+                  "        pm.collectionVariables.set(\"revokedPublicLinkUrl\", \"\");",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{journeyId}}/public-link",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{journeyId}}",
+                "public-link"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Open Old Link (No Auth)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const url = pm.collectionVariables.get(\"previousPublicLinkUrl\");",
+                  "if (!/^https?:\\/\\/[^\\s/?#]+(?:\\/[^?#\\s]*)?\\/api\\/public\\/journeys\\/[A-Za-z0-9_-]{43}$/i.test(url || \"\")) throw new Error(\"Run Replace Public Link first.\");",
+                  "pm.variables.set(\"previousPublicLinkUrl\", url);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{previousPublicLinkUrl}}",
+              "host": [
+                "{{previousPublicLinkUrl}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Open New Link (No Auth)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const url = pm.collectionVariables.get(\"publicLinkUrl\");",
+                  "if (!/^https?:\\/\\/[^\\s/?#]+(?:\\/[^?#\\s]*)?\\/api\\/public\\/journeys\\/[A-Za-z0-9_-]{43}$/i.test(url || \"\")) throw new Error(\"Create a public link first.\");",
+                  "pm.variables.set(\"publicLinkUrl\", url);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"Response contains exactly the six public fields, without id or userId\", () => {",
+                  "        const dto = pm.response.json();",
+                  "        const fields = [\"startLocation\", \"startTime\", \"arrivalLocation\", \"arrivalTime\", \"transportationType\", \"distanceKm\"];",
+                  "        pm.expect(Object.keys(dto).sort()).to.eql(fields.sort());",
+                  "        pm.expect(dto.distanceKm).to.be.above(0);",
+                  "    });",
+                  "    pm.test(\"Public response must not be cached\", () => {",
+                  "        pm.expect(pm.response.headers.get(\"Cache-Control\") || \"\").to.include(\"no-store\");",
+                  "    });",
+                  "    pm.test(\"Referrer-Policy is no-referrer\", () => {",
+                  "        pm.expect(pm.response.headers.get(\"Referrer-Policy\")).to.eql(\"no-referrer\");",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{publicLinkUrl}}",
+              "host": [
+                "{{publicLinkUrl}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Revoke Public Link (Owner)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                  "const id = (vars.get(\"journeyId\") || \"\").trim().toLowerCase();",
+                  "if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id)) {",
+                  "    throw new Error(\"Set a valid active journeyId or run Create Journey first.\");",
+                  "}",
+                  "pm.variables.set(\"journeyId\", id);",
+                  "pm.variables.set(\"accessToken\", vars.get(\"accessToken\") || \"\");",
+                  "if (vars.get(\"publicLinkJourneyId\") !== id || !vars.get(\"publicLinkUrl\")) {",
+                  "    throw new Error(\"No active link for this journey. Run Create Public Link first.\");",
+                  "}",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "if (pm.response.code === 204) {",
+                  "    pm.collectionVariables.set(\"revokedPublicLinkUrl\", pm.collectionVariables.get(\"publicLinkUrl\"));",
+                  "    pm.collectionVariables.set(\"publicLinkUrl\", \"\");",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{journeyId}}/public-link",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{journeyId}}",
+                "public-link"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Open Revoked Link (No Auth)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const url = pm.collectionVariables.get(\"revokedPublicLinkUrl\");",
+                  "if (!/^https?:\\/\\/[^\\s/?#]+(?:\\/[^?#\\s]*)?\\/api\\/public\\/journeys\\/[A-Za-z0-9_-]{43}$/i.test(url || \"\")) throw new Error(\"Run Revoke Public Link first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{revokedPublicLinkUrl}}",
+              "host": [
+                "{{revokedPublicLinkUrl}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Journey Still Exists (Owner)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.variables.set(\"baseUrl\", (vars.get(\"baseUrl\") || \"http://localhost:8080\").replace(/\\/+$/, \"\"));",
+                  "const id = (vars.get(\"journeyId\") || \"\").trim().toLowerCase();",
+                  "if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id)) {",
+                  "    throw new Error(\"Set a valid active journeyId or run Create Journey first.\");",
+                  "}",
+                  "pm.variables.set(\"journeyId\", id);",
+                  "pm.variables.set(\"accessToken\", vars.get(\"accessToken\") || \"\");",
+                  "if (vars.get(\"publicLinkJourneyId\") !== id) throw new Error(\"Use the journeyId from this test scenario.\");",
+                  "if (!pm.collectionVariables.get(\"accessToken\")) throw new Error(\"Missing accessToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{journeyId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{journeyId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Daily Rewards",
+      "item": [
+        {
+          "name": "Register Rewards User",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "for (const key of [\"rewardEmail\", \"rewardPassword\", \"rewardUserId\", \"rewardToken\", \"rewardExpiresAt\", \"rewardDay\", \"rewardNextDay\", \"reward20Id\", \"rewardExtraId\", \"rewardSameId\", \"rewardNextId\", \"rewardTriggerId\"]) vars.set(key, \"\");",
+                  "const guid = () => pm.variables.replaceIn(\"{{$guid}}\");",
+                  "const email = \"daily-\" + guid() + \"@tests.invalid\";",
+                  "const password = \"Aa1!\" + guid();",
+                  "pm.variables.set(\"rewardCredentials\", JSON.stringify({ email, password }));"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "pm.test(\"HTTP 201 - User created\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    pm.test(\"Test user has a valid ID\", () => {",
+                  "        const { userId } = pm.response.json();",
+                  "        pm.expect(userId).to.match(/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i);",
+                  "        const credentials = JSON.parse(pm.variables.get(\"rewardCredentials\"));",
+                  "        vars.set(\"rewardUserId\", userId);",
+                  "        vars.set(\"rewardEmail\", credentials.email);",
+                  "        vars.set(\"rewardPassword\", credentials.password);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{rewardCredentials}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Rewards User",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const email = vars.get(\"rewardEmail\");",
+                  "const password = vars.get(\"rewardPassword\");",
+                  "vars.set(\"rewardToken\", \"\");",
+                  "vars.set(\"rewardExpiresAt\", \"\");",
+                  "if (!email || !password || !vars.get(\"rewardUserId\")) throw new Error(\"Run Register Rewards User first.\");",
+                  "pm.variables.set(\"rewardCredentials\", JSON.stringify({ email, password }));"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"Rewards token stored separately\", () => {",
+                  "        const data = pm.response.json();",
+                  "        pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(Date.parse(data.expiresAt)).to.be.above(Date.now());",
+                  "        pm.collectionVariables.set(\"rewardToken\", data.accessToken);",
+                  "        pm.collectionVariables.set(\"rewardExpiresAt\", data.expiresAt);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{rewardCredentials}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Day 1 - Create 20 km",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"rewardToken\");",
+                  "if (!token) throw new Error(\"Login Rewards User.\");",
+                  "pm.variables.set(\"rewardToken\", token);",
+                  "const day = 86400000;",
+                  "const today = Date.parse(new Date().toISOString().slice(0, 10) + \"T00:00:00Z\");",
+                  "const previous = Date.parse(vars.get(\"rewardDay\") || \"\");",
+                  "const first = Math.min(today, Number.isFinite(previous) ? previous : today) - 2 * day;",
+                  "vars.set(\"rewardDay\", new Date(first).toISOString().slice(0, 10));",
+                  "vars.set(\"rewardNextDay\", new Date(first + day).toISOString().slice(0, 10));",
+                  "for (const key of [\"reward20Id\", \"rewardExtraId\", \"rewardSameId\", \"rewardNextId\", \"rewardTriggerId\"]) {",
+                  "    vars.set(key, \"\");",
+                  "}",
+                  "pm.variables.set(\"rewardDay\", vars.get(\"rewardDay\"));",
+                  "if (!pm.collectionVariables.get(\"rewardToken\")) throw new Error(\"Missing rewardToken. Run the appropriate login or setup request first.\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    pm.test(\"Journey created with initial reward flag false\", () => {",
+                  "        const row = pm.response.json();",
+                  "        pm.expect(row.id).to.match(/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i);",
+                  "        pm.expect(row.userId).to.eql(pm.collectionVariables.get(\"rewardUserId\"));",
+                  "        pm.expect(row.arrivalTime.slice(0, 10)).to.eql(pm.collectionVariables.get(\"rewardDay\"));",
+                  "        pm.expect(row.distanceKm).to.eql(20);",
+                  "        pm.expect(row.isDailyGoalAchieved).to.eql(false);",
+                  "        pm.collectionVariables.set(\"reward20Id\", row.id);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{rewardToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startLocation\": \"Tirana\",\n  \"startTime\": \"{{rewardDay}}T08:00:00Z\",\n  \"arrivalLocation\": \"Durres\",\n  \"arrivalTime\": \"{{rewardDay}}T09:00:00Z\",\n  \"transportationType\": \"Bus\",\n  \"distanceKm\": 20\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check 20 km (false)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"rewardToken\");",
+                  "if (!token) throw new Error(\"Run Login Rewards User first.\");",
+                  "pm.variables.set(\"rewardToken\", token);",
+                  "if (!vars.get(\"reward20Id\")) throw new Error(\"Run Day 1 - Create 20 km first.\");",
+                  "pm.variables.set(\"reward20Id\", vars.get(\"reward20Id\"));",
+                  "if (!pm.collectionVariables.get(\"rewardToken\")) throw new Error(\"Missing rewardToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"Exactly 20 km does not earn a reward\", () => {",
+                  "        const row = pm.response.json();",
+                  "        pm.expect(row.id).to.eql(pm.collectionVariables.get(\"reward20Id\"));",
+                  "        pm.expect(row.distanceKm).to.eql(20);",
+                  "        pm.expect(row.isDailyGoalAchieved).to.eql(false);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{rewardToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{reward20Id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{reward20Id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Day 1 - Add 0.01 km",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"rewardToken\");",
+                  "if (!token) throw new Error(\"Run Login Rewards User first.\");",
+                  "pm.variables.set(\"rewardToken\", token);",
+                  "if (!vars.get(\"reward20Id\")) throw new Error(\"Run Day 1 - Create 20 km first.\");",
+                  "pm.variables.set(\"reward20Id\", vars.get(\"reward20Id\"));",
+                  "pm.variables.set(\"rewardDay\", vars.get(\"rewardDay\"));",
+                  "if (!pm.collectionVariables.get(\"rewardToken\")) throw new Error(\"Missing rewardToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    pm.test(\"Journey created with initial reward flag false\", () => {",
+                  "        const row = pm.response.json();",
+                  "        pm.expect(row.id).to.match(/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i);",
+                  "        pm.expect(row.userId).to.eql(pm.collectionVariables.get(\"rewardUserId\"));",
+                  "        pm.expect(row.arrivalTime.slice(0, 10)).to.eql(pm.collectionVariables.get(\"rewardDay\"));",
+                  "        pm.expect(row.distanceKm).to.eql(0.01);",
+                  "        pm.expect(row.isDailyGoalAchieved).to.eql(false);",
+                  "        pm.collectionVariables.set(\"rewardExtraId\", row.id);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{rewardToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startLocation\": \"Qendra\",\n  \"startTime\": \"{{rewardDay}}T10:00:00Z\",\n  \"arrivalLocation\": \"Sheshi Skënderbej\",\n  \"arrivalTime\": \"{{rewardDay}}T11:00:00Z\",\n  \"transportationType\": \"Walking\",\n  \"distanceKm\": 0.01\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check 20.01 km (one reward)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"rewardToken\");",
+                  "if (!token) throw new Error(\"Run Login Rewards User first.\");",
+                  "pm.variables.set(\"rewardToken\", token);",
+                  "if (!vars.get(\"rewardExtraId\")) throw new Error(\"Run Day 1 - Add 0.01 km first.\");",
+                  "pm.variables.set(\"rewardExtraId\", vars.get(\"rewardExtraId\"));",
+                  "const ids = [\"reward20Id\", \"rewardExtraId\"].map(key => vars.get(key));",
+                  "let attempts = 0;",
+                  "function waitForReward() {",
+                  "    attempts++;",
+                  "    pm.sendRequest({",
+                  "        method: \"GET\",",
+                  "        url: base + \"/api/journeys\",",
+                  "        header: { \"Authorization\": \"Bearer \" + token }",
+                  "    }, (error, response) => {",
+                  "        let marked = false;",
+                  "        if (!error && response && response.code === 200) {",
+                  "            marked = response.json().some(row => ids.includes(row.id) && row.isDailyGoalAchieved === true);",
+                  "        }",
+                  "        if (!marked && attempts < 15) setTimeout(waitForReward, 900);",
+                  "    });",
+                  "}",
+                  "waitForReward();",
+                  "if (!pm.collectionVariables.get(\"rewardToken\")) throw new Error(\"Missing rewardToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    const vars = pm.collectionVariables;",
+                  "    const rewardDay = vars.get(\"rewardDay\");",
+                  "    const userId = vars.get(\"rewardUserId\");",
+                  "",
+                  "    const journeys = pm.response.json().filter(j =>",
+                  "        j.userId === userId &&",
+                  "        j.arrivalTime.slice(0, 10) === rewardDay",
+                  "    );",
+                  "",
+                  "    const first = journeys.filter(j => j.distanceKm === 20);",
+                  "    const extra = journeys.filter(j => j.distanceKm === 0.01);",
+                  "",
+                  "    vars.set(\"rewardTriggerId\", \"\");",
+                  "",
+                  "    pm.test(\"Both the 20 km and 0.01 km journeys are present\", () => {",
+                  "        pm.expect(first.length).to.eql(1);",
+                  "        pm.expect(extra.length).to.eql(1);",
+                  "",
+                  "        vars.set(\"reward20Id\", first[0].id);",
+                  "        vars.set(\"rewardExtraId\", extra[0].id);",
+                  "    });",
+                  "",
+                  "    if (first.length === 1 && extra.length === 1) {",
+                  "        pm.test(\"Daily Goal Achieved\", () => {",
+                  "            const winners = [first[0], extra[0]].filter(",
+                  "                j => j.isDailyGoalAchieved === true",
+                  "            );",
+                  "",
+                  "            pm.expect(winners.length).to.eql(1);",
+                  "",
+                  "            vars.set(\"rewardTriggerId\", winners[0].id);",
+                  "",
+                  "        });",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{rewardToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Day 1 - Add 30 km",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"rewardToken\");",
+                  "if (!token) throw new Error(\"Login Rewards User.\");",
+                  "pm.variables.set(\"rewardToken\", token);",
+                  "if (!vars.get(\"rewardTriggerId\")) throw new Error(\"Run Check 20.01 km first.\");",
+                  "pm.variables.set(\"rewardTriggerId\", vars.get(\"rewardTriggerId\"));",
+                  "pm.variables.set(\"rewardDay\", vars.get(\"rewardDay\"));",
+                  "if (!pm.collectionVariables.get(\"rewardToken\")) throw new Error(\"Missing rewardToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    pm.test(\"Journey created with initial reward flag false\", () => {",
+                  "        const row = pm.response.json();",
+                  "        pm.expect(row.id).to.match(/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i);",
+                  "        pm.expect(row.userId).to.eql(pm.collectionVariables.get(\"rewardUserId\"));",
+                  "        pm.expect(row.arrivalTime.slice(0, 10)).to.eql(pm.collectionVariables.get(\"rewardDay\"));",
+                  "        pm.expect(row.distanceKm).to.eql(30);",
+                  "        pm.expect(row.isDailyGoalAchieved).to.eql(false);",
+                  "        pm.collectionVariables.set(\"rewardSameId\", row.id);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{rewardToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startLocation\": \"Tirana\",\n  \"startTime\": \"{{rewardDay}}T13:00:00Z\",\n  \"arrivalLocation\": \"Durrës\",\n  \"arrivalTime\": \"{{rewardDay}}T14:00:00Z\",\n  \"transportationType\": \"Bus\",\n  \"distanceKm\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Day 2 - Create 30 km",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"rewardToken\");",
+                  "if (!token) throw new Error(\"Login Rewards User.\");",
+                  "pm.variables.set(\"rewardToken\", token);",
+                  "if (!vars.get(\"rewardSameId\")) throw new Error(\"Run Day 1 - Add 30 km first.\");",
+                  "pm.variables.set(\"rewardSameId\", vars.get(\"rewardSameId\"));",
+                  "pm.variables.set(\"rewardNextDay\", vars.get(\"rewardNextDay\"));",
+                  "if (!pm.collectionVariables.get(\"rewardToken\")) throw new Error(\"Missing rewardToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) {",
+                  "    pm.test(\"Journey created with initial reward flag false\", () => {",
+                  "        const row = pm.response.json();",
+                  "        pm.expect(row.id).to.match(/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i);",
+                  "        pm.expect(row.userId).to.eql(pm.collectionVariables.get(\"rewardUserId\"));",
+                  "        pm.expect(row.arrivalTime.slice(0, 10)).to.eql(pm.collectionVariables.get(\"rewardNextDay\"));",
+                  "        pm.expect(row.distanceKm).to.eql(30);",
+                  "        pm.expect(row.isDailyGoalAchieved).to.eql(false);",
+                  "        pm.collectionVariables.set(\"rewardNextId\", row.id);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{rewardToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startLocation\": \"Tirana\",\n  \"startTime\": \"{{rewardNextDay}}T08:00:00Z\",\n  \"arrivalLocation\": \"Durrës\",\n  \"arrivalTime\": \"{{rewardNextDay}}T09:00:00Z\",\n  \"transportationType\": \"Bus\",\n  \"distanceKm\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check 30 km (true)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"rewardToken\");",
+                  "if (!token) throw new Error(\"Run Login Rewards User first.\");",
+                  "pm.variables.set(\"rewardToken\", token);",
+                  "if (!vars.get(\"rewardNextId\")) throw new Error(\"Run Day 2 - Create 30 km first.\");",
+                  "pm.variables.set(\"rewardNextId\", vars.get(\"rewardNextId\"));",
+                  "const ids = [\"rewardNextId\"].map(key => vars.get(key));",
+                  "let attempts = 0;",
+                  "function waitForReward() {",
+                  "    attempts++;",
+                  "    pm.sendRequest({",
+                  "        method: \"GET\",",
+                  "        url: base + \"/api/journeys\",",
+                  "        header: { \"Authorization\": \"Bearer \" + token }",
+                  "    }, (error, response) => {",
+                  "        let marked = false;",
+                  "        if (!error && response && response.code === 200) {",
+                  "            marked = response.json().some(row => ids.includes(row.id) && row.isDailyGoalAchieved === true);",
+                  "        }",
+                  "        if (!marked && attempts < 15) setTimeout(waitForReward, 900);",
+                  "    });",
+                  "}",
+                  "waitForReward();",
+                  "if (!pm.collectionVariables.get(\"rewardToken\")) throw new Error(\"Missing rewardToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"30 km on the second day earns a reward\", () => {",
+                  "        const row = pm.response.json();",
+                  "        pm.expect(row.id).to.eql(pm.collectionVariables.get(\"rewardNextId\"));",
+                  "        pm.expect(row.arrivalTime.slice(0, 10)).to.eql(pm.collectionVariables.get(\"rewardNextDay\"));",
+                  "        pm.expect(row.distanceKm).to.eql(30);",
+                  "        pm.expect(row.isDailyGoalAchieved).to.eql(true);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{rewardToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys/{{rewardNextId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys",
+                "{{rewardNextId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10 - Compare Both Days",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const token = vars.get(\"rewardToken\");",
+                  "if (!token) throw new Error(\"Run Login Rewards User first.\");",
+                  "pm.variables.set(\"rewardToken\", token);",
+                  "if (!vars.get(\"rewardNextId\")) throw new Error(\"Run Day 2 - Create 30 km first.\");",
+                  "pm.variables.set(\"rewardNextId\", vars.get(\"rewardNextId\"));",
+                  "if (!pm.collectionVariables.get(\"rewardToken\")) throw new Error(\"Missing rewardToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const vars = pm.collectionVariables;",
+                  "    const rows = pm.response.json();",
+                  "    const first = rows.filter(row => row.arrivalTime.slice(0, 10) === vars.get(\"rewardDay\"));",
+                  "    const next = rows.filter(row => row.arrivalTime.slice(0, 10) === vars.get(\"rewardNextDay\"));",
+                  "    pm.test(\"Day 1 has exactly one marked journey; the additional 30 km remains false\", () => {",
+                  "        pm.expect(first.length).to.eql(3);",
+                  "        pm.expect(first.filter(r => r.isDailyGoalAchieved).map(r => r.id)).to.eql([vars.get(\"rewardTriggerId\")]);",
+                  "        const same = first.find(r => r.id === vars.get(\"rewardSameId\"));",
+                  "        pm.expect(same.distanceKm).to.eql(30);",
+                  "        pm.expect(same.isDailyGoalAchieved).to.eql(false);",
+                  "    });",
+                  "    pm.test(\"Day 2 has one rewarded 30 km journey\", () => {",
+                  "        pm.expect(next.length).to.eql(1);",
+                  "        pm.expect(next[0].id).to.eql(vars.get(\"rewardNextId\"));",
+                  "        pm.expect(next[0].distanceKm).to.eql(30);",
+                  "        pm.expect(next[0].isDailyGoalAchieved).to.eql(true);",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{rewardToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/journeys",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "journeys"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "User Status",
+          "item": [
+            {
+              "name": "Register Test User",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "for (const key of [\"adminTestEmail\", \"adminTestPassword\", \"adminTestUserId\", \"adminTestToken\", \"adminTestExpiresAt\", \"adminTestRegistrationId\"]) vars.set(key, \"\");",
+                      "const guid = () => pm.variables.replaceIn(\"{{$guid}}\");",
+                      "const email = \"admin-demo-\" + guid() + \"@tests.invalid\";",
+                      "const password = \"Aa1!\" + guid();",
+                      "pm.variables.set(\"adminTestBody\", JSON.stringify({ email, password }));"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "pm.test(\"HTTP 201 - User created\", () => pm.response.to.have.status(201));",
+                      "if (pm.response.code === 201) {",
+                      "    pm.test(\"Test user has a valid ID\", () => {",
+                      "        const { userId } = pm.response.json();",
+                      "        pm.expect(userId).to.match(/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i);",
+                      "        const credentials = JSON.parse(pm.variables.get(\"adminTestBody\"));",
+                      "        vars.set(\"adminTestUserId\", userId);",
+                      "        vars.set(\"adminTestEmail\", credentials.email);",
+                      "        vars.set(\"adminTestPassword\", credentials.password);",
+                      "        vars.set(\"adminTestRegistrationId\", userId);",
+                      "    });",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{{adminTestBody}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login Test User",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "const id = (vars.get(\"adminTestUserId\") || \"\").trim();",
+                      "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)",
+                      "    || id !== vars.get(\"adminTestRegistrationId\")",
+                      "    || !/^admin-demo-[a-f0-9-]{36}@tests\\.invalid$/i.test(vars.get(\"adminTestEmail\") || \"\")) {",
+                      "    throw new Error(\"Run Register Test User first. Only use the account created by this test.\");",
+                      "}",
+                      "pm.variables.set(\"adminTestUserId\", id);",
+                      "const password = vars.get(\"adminTestPassword\");",
+                      "if (!password) throw new Error(\"Missing adminTestPassword. Register the test user first.\");",
+                      "pm.variables.set(\"adminTestBody\", JSON.stringify({ email: vars.get(\"adminTestEmail\"), password }));",
+                      "vars.set(\"adminTestToken\", \"\");",
+                      "vars.set(\"adminTestExpiresAt\", \"\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                      "if (pm.response.code === 200) {",
+                      "    pm.test(\"Test user token and expiry saved\", () => {",
+                      "        const data = pm.response.json();",
+                      "        pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
+                      "        pm.expect(Date.parse(data.expiresAt)).to.be.above(Date.now());",
+                      "        pm.collectionVariables.set(\"adminTestToken\", data.accessToken);",
+                      "        pm.collectionVariables.set(\"adminTestExpiresAt\", data.expiresAt);",
+                      "    });",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{{adminTestBody}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "User Tries Admin Search (403)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "pm.variables.set(\"adminTestToken\", vars.get(\"adminTestToken\") || \"\");",
+                      "if (!pm.collectionVariables.get(\"adminTestToken\")) throw new Error(\"Missing adminTestToken. Run the appropriate login or setup request first.\");"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      ""
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminTestToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/journeys",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "journeys"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Suspend Test User",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "pm.variables.set(\"adminToken\", vars.get(\"adminToken\") || \"\");",
+                      "const id = (vars.get(\"adminTestUserId\") || \"\").trim();",
+                      "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)",
+                      "    || id !== vars.get(\"adminTestRegistrationId\")",
+                      "    || !/^admin-demo-[a-f0-9-]{36}@tests\\.invalid$/i.test(vars.get(\"adminTestEmail\") || \"\")) {",
+                      "    throw new Error(\"Run Register Test User first. Only use the account created by this test.\");",
+                      "}",
+                      "pm.variables.set(\"adminTestUserId\", id);",
+                      "const target = pm.variables.replaceIn(pm.request.url.toString()).split(/[?#]/)[0].replace(/\\/+$/, \"\");",
+                      "if (target !== base + \"/admin/users/\" + id + \"/status\") {",
+                      "    throw new Error(\"PATCH URL must target the generated test user ID.\");",
+                      "}",
+                      "if (!pm.collectionVariables.get(\"adminToken\")) throw new Error(\"Missing adminToken. Run the appropriate login or setup request first.\");"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      ""
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"Suspended\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/admin/users/{{adminTestUserId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users",
+                    "{{adminTestUserId}}",
+                    "status"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Revoked Token (401)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "pm.variables.set(\"adminTestToken\", vars.get(\"adminTestToken\") || \"\");",
+                      "if (!pm.collectionVariables.get(\"adminTestToken\")) throw new Error(\"Missing adminTestToken. Run the appropriate login or setup request first.\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                      "if (pm.response.code === 401) {",
+                      "    pm.test(\"Test token is rejected before its expiry\", () => {",
+                      "        const vars = pm.collectionVariables;",
+                      "        pm.expect(Boolean(vars.get(\"adminTestToken\"))).to.eql(true);",
+                      "        pm.expect(Date.parse(vars.get(\"adminTestExpiresAt\"))).to.be.above(Date.now());",
+                      "    });",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminTestToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/journeys",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "journeys"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login While Suspended (403)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "const id = (vars.get(\"adminTestUserId\") || \"\").trim();",
+                      "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)",
+                      "    || id !== vars.get(\"adminTestRegistrationId\")",
+                      "    || !/^admin-demo-[a-f0-9-]{36}@tests\\.invalid$/i.test(vars.get(\"adminTestEmail\") || \"\")) {",
+                      "    throw new Error(\"Run Register Test User first. Only use the account created by this test.\");",
+                      "}",
+                      "pm.variables.set(\"adminTestUserId\", id);",
+                      "const password = vars.get(\"adminTestPassword\");",
+                      "if (!password) throw new Error(\"Missing adminTestPassword. Register the test user first.\");",
+                      "pm.variables.set(\"adminTestBody\", JSON.stringify({ email: vars.get(\"adminTestEmail\"), password }));"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{{adminTestBody}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Reactivate Test User",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "pm.variables.set(\"adminToken\", vars.get(\"adminToken\") || \"\");",
+                      "const id = (vars.get(\"adminTestUserId\") || \"\").trim();",
+                      "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)",
+                      "    || id !== vars.get(\"adminTestRegistrationId\")",
+                      "    || !/^admin-demo-[a-f0-9-]{36}@tests\\.invalid$/i.test(vars.get(\"adminTestEmail\") || \"\")) {",
+                      "    throw new Error(\"Run Register Test User first. Only use the account created by this test.\");",
+                      "}",
+                      "pm.variables.set(\"adminTestUserId\", id);",
+                      "const target = pm.variables.replaceIn(pm.request.url.toString()).split(/[?#]/)[0].replace(/\\/+$/, \"\");",
+                      "if (target !== base + \"/admin/users/\" + id + \"/status\") {",
+                      "    throw new Error(\"PATCH URL must target the generated test user ID.\");",
+                      "}",
+                      "if (!pm.collectionVariables.get(\"adminToken\")) throw new Error(\"Missing adminToken. Run the appropriate login or setup request first.\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"Active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/admin/users/{{adminTestUserId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users",
+                    "{{adminTestUserId}}",
+                    "status"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Old Token Still Revoked (401)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "pm.variables.set(\"adminTestToken\", vars.get(\"adminTestToken\") || \"\");",
+                      "if (!pm.collectionVariables.get(\"adminTestToken\")) throw new Error(\"Missing adminTestToken. Run the appropriate login or setup request first.\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                      "if (pm.response.code === 401) {",
+                      "    pm.test(\"Test token is rejected before its expiry\", () => {",
+                      "        const vars = pm.collectionVariables;",
+                      "        pm.expect(Boolean(vars.get(\"adminTestToken\"))).to.eql(true);",
+                      "        pm.expect(Date.parse(vars.get(\"adminTestExpiresAt\"))).to.be.above(Date.now());",
+                      "    });",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminTestToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/journeys",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "journeys"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login Again",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "const id = (vars.get(\"adminTestUserId\") || \"\").trim();",
+                      "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)",
+                      "    || id !== vars.get(\"adminTestRegistrationId\")",
+                      "    || !/^admin-demo-[a-f0-9-]{36}@tests\\.invalid$/i.test(vars.get(\"adminTestEmail\") || \"\")) {",
+                      "    throw new Error(\"Run Register Test User first. Only use the account created by this test.\");",
+                      "}",
+                      "pm.variables.set(\"adminTestUserId\", id);",
+                      "const password = vars.get(\"adminTestPassword\");",
+                      "if (!password) throw new Error(\"Missing adminTestPassword. Register the test user first.\");",
+                      "pm.variables.set(\"adminTestBody\", JSON.stringify({ email: vars.get(\"adminTestEmail\"), password }));",
+                      "vars.set(\"adminTestToken\", \"\");",
+                      "vars.set(\"adminTestExpiresAt\", \"\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                      "if (pm.response.code === 200) {",
+                      "    pm.test(\"Test user token and expiry saved\", () => {",
+                      "        const data = pm.response.json();",
+                      "        pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
+                      "        pm.expect(Date.parse(data.expiresAt)).to.be.above(Date.now());",
+                      "        pm.collectionVariables.set(\"adminTestToken\", data.accessToken);",
+                      "        pm.collectionVariables.set(\"adminTestExpiresAt\", data.expiresAt);",
+                      "    });",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{{adminTestBody}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Confirm Active",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "pm.variables.set(\"adminTestToken\", vars.get(\"adminTestToken\") || \"\");",
+                      "if (!pm.collectionVariables.get(\"adminTestToken\")) throw new Error(\"Missing adminTestToken. Run the appropriate login or setup request first.\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminTestToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/journeys",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "journeys"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Deactivate Test User",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "pm.variables.set(\"adminToken\", vars.get(\"adminToken\") || \"\");",
+                      "const id = (vars.get(\"adminTestUserId\") || \"\").trim();",
+                      "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)",
+                      "    || id !== vars.get(\"adminTestRegistrationId\")",
+                      "    || !/^admin-demo-[a-f0-9-]{36}@tests\\.invalid$/i.test(vars.get(\"adminTestEmail\") || \"\")) {",
+                      "    throw new Error(\"Run Register Test User first. Only use the account created by this test.\");",
+                      "}",
+                      "pm.variables.set(\"adminTestUserId\", id);",
+                      "const target = pm.variables.replaceIn(pm.request.url.toString()).split(/[?#]/)[0].replace(/\\/+$/, \"\");",
+                      "if (target !== base + \"/admin/users/\" + id + \"/status\") {",
+                      "    throw new Error(\"PATCH URL must target the generated test user ID.\");",
+                      "}",
+                      "if (!pm.collectionVariables.get(\"adminToken\")) throw new Error(\"Missing adminToken. Run the appropriate login or setup request first.\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"Deactivated\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/admin/users/{{adminTestUserId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users",
+                    "{{adminTestUserId}}",
+                    "status"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Token After Deactivation (401)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "pm.variables.set(\"adminTestToken\", vars.get(\"adminTestToken\") || \"\");",
+                      "if (!pm.collectionVariables.get(\"adminTestToken\")) throw new Error(\"Missing adminTestToken. Run the appropriate login or setup request first.\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                      "if (pm.response.code === 401) {",
+                      "    pm.test(\"Test token is rejected before its expiry\", () => {",
+                      "        const vars = pm.collectionVariables;",
+                      "        pm.expect(Boolean(vars.get(\"adminTestToken\"))).to.eql(true);",
+                      "        pm.expect(Date.parse(vars.get(\"adminTestExpiresAt\"))).to.be.above(Date.now());",
+                      "    });",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminTestToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/journeys",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "journeys"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Restore Active",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "pm.variables.set(\"adminToken\", vars.get(\"adminToken\") || \"\");",
+                      "const id = (vars.get(\"adminTestUserId\") || \"\").trim();",
+                      "if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)",
+                      "    || id !== vars.get(\"adminTestRegistrationId\")",
+                      "    || !/^admin-demo-[a-f0-9-]{36}@tests\\.invalid$/i.test(vars.get(\"adminTestEmail\") || \"\")) {",
+                      "    throw new Error(\"Run Register Test User first. Only use the account created by this test.\");",
+                      "}",
+                      "pm.variables.set(\"adminTestUserId\", id);",
+                      "const target = pm.variables.replaceIn(pm.request.url.toString()).split(/[?#]/)[0].replace(/\\/+$/, \"\");",
+                      "if (target !== base + \"/admin/users/\" + id + \"/status\") {",
+                      "    throw new Error(\"PATCH URL must target the generated test user ID.\");",
+                      "}",
+                      "if (!pm.collectionVariables.get(\"adminToken\")) throw new Error(\"Missing adminToken. Run the appropriate login or setup request first.\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"Active\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/admin/users/{{adminTestUserId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users",
+                    "{{adminTestUserId}}",
+                    "status"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Validation",
+          "item": [
+            {
+              "name": "No Token (401)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/journeys",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "journeys"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Invalid Page Size (400)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "pm.variables.set(\"adminToken\", vars.get(\"adminToken\") || \"\");",
+                      "if (!pm.collectionVariables.get(\"adminToken\")) throw new Error(\"Missing adminToken. Run the appropriate login or setup request first.\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/journeys?PageSize=101",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "journeys"
+                  ],
+                  "query": [
+                    {
+                      "key": "PageSize",
+                      "value": "101"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Invalid Month (400)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const vars = pm.collectionVariables;",
+                      "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                      "pm.variables.set(\"baseUrl\", base);",
+                      "pm.variables.set(\"adminToken\", vars.get(\"adminToken\") || \"\");",
+                      "if (!pm.collectionVariables.get(\"adminToken\")) throw new Error(\"Missing adminToken. Run the appropriate login or setup request first.\");"
+                    ],
+                    "type": "text/javascript"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/statistics/monthly?Year=2026&Month=13",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "statistics",
+                    "monthly"
+                  ],
+                  "query": [
+                    {
+                      "key": "Year",
+                      "value": "2026"
+                    },
+                    {
+                      "key": "Month",
+                      "value": "13"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "const email = (vars.get(\"adminEmail\") || \"\").trim();",
+                  "const password = vars.get(\"adminPassword\");",
+                  "vars.set(\"adminToken\", \"\");",
+                  "vars.set(\"adminExpiresAt\", \"\");",
+                  "if (!email || !password) {",
+                  "    throw new Error(\"Set adminEmail and adminPassword locally from .env before running.\");",
+                  "}",
+                  "pm.variables.set(\"adminLoginBody\", JSON.stringify({ email, password }));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"Admin token and expiry saved\", () => {",
+                  "        const data = pm.response.json();",
+                  "        pm.expect(data.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(Date.parse(data.expiresAt)).to.be.above(Date.now());",
+                  "        pm.collectionVariables.set(\"adminToken\", data.accessToken);",
+                  "        pm.collectionVariables.set(\"adminExpiresAt\", data.expiresAt);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{{adminLoginBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Journeys",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "pm.variables.set(\"adminToken\", vars.get(\"adminToken\") || \"\");",
+                  "if (!pm.collectionVariables.get(\"adminToken\")) throw new Error(\"Missing adminToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const rows = pm.response.json();",
+                  "    const param = key => {",
+                  "        const p = pm.request.url.query.all().find(q => !q.disabled && q.key === key);",
+                  "        return p ? pm.variables.replaceIn(String(p.value)) : \"\";",
+                  "    };",
+                  "    pm.test(\"Results include X-Total-Count and respect PageSize\", () => {",
+                  "        pm.expect(rows).to.be.an(\"array\");",
+                  "        const header = pm.response.headers.get(\"X-Total-Count\") || \"\";",
+                  "        pm.expect(header).to.match(/^\\d+$/);",
+                  "        const page = Number(param(\"Page\") || 1);",
+                  "        const size = Number(param(\"PageSize\") || 20);",
+                  "        const count = Number(header);",
+                  "        pm.expect(rows.length).to.eql(Math.min(size, Math.max(0, count - (page - 1) * size)));",
+                  "    });",
+                  "    ",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/journeys?Page=1&PageSize=10&OrderBy=ArrivalTime&Direction=Desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "journeys"
+              ],
+              "query": [
+                {
+                  "key": "Page",
+                  "value": "1"
+                },
+                {
+                  "key": "PageSize",
+                  "value": "10"
+                },
+                {
+                  "key": "OrderBy",
+                  "value": "ArrivalTime"
+                },
+                {
+                  "key": "Direction",
+                  "value": "Desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter Journeys",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "pm.variables.set(\"adminToken\", vars.get(\"adminToken\") || \"\");",
+                  "const ownerId = vars.get(\"authUserId\");",
+                  "if (!ownerId) throw new Error(\"Run Authentication and Journeys before filtering.\");",
+                  "vars.set(\"adminFilterUserId\", ownerId);",
+                  "pm.variables.set(\"adminFilterUserId\", ownerId);",
+                  "if (!pm.collectionVariables.get(\"adminToken\")) throw new Error(\"Missing adminToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const rows = pm.response.json();",
+                  "    const param = key => {",
+                  "        const p = pm.request.url.query.all().find(q => !q.disabled && q.key === key);",
+                  "        return p ? pm.variables.replaceIn(String(p.value)) : \"\";",
+                  "    };",
+                  "    pm.test(\"Results include X-Total-Count and respect PageSize\", () => {",
+                  "        pm.expect(rows).to.be.an(\"array\");",
+                  "        const header = pm.response.headers.get(\"X-Total-Count\") || \"\";",
+                  "        pm.expect(header).to.match(/^\\d+$/);",
+                  "        const page = Number(param(\"Page\") || 1);",
+                  "        const size = Number(param(\"PageSize\") || 20);",
+                  "        const count = Number(header);",
+                  "        pm.expect(rows.length).to.eql(Math.min(size, Math.max(0, count - (page - 1) * size)));",
+                  "    });",
+                  "    pm.test(\"Results match the active query filters\", () => {",
+                  "        for (const filter of pm.request.url.query.all()) {",
+                  "            if (filter.disabled || !filter.value) continue;",
+                  "            const value = pm.variables.replaceIn(filter.value);",
+                  "            for (const row of rows) {",
+                  "                const arrival = new Date(row.arrivalTime).toISOString().slice(0, 10);",
+                  "                const start = new Date(row.startTime).toISOString().slice(0, 10);",
+                  "                switch (filter.key) {",
+                  "                    case \"TransportationType\": pm.expect(row.transportationType.toLowerCase()).to.eql(value.toLowerCase()); break;",
+                  "                    case \"UserId\": pm.expect(row.userId.toLowerCase()).to.eql(value.toLowerCase()); break;",
+                  "                    case \"ArrivalFrom\": pm.expect(arrival >= value).to.eql(true); break;",
+                  "                    case \"ArrivalTo\": pm.expect(arrival <= value).to.eql(true); break;",
+                  "                    case \"StartFrom\": pm.expect(start >= value).to.eql(true); break;",
+                  "                    case \"StartTo\": pm.expect(start <= value).to.eql(true); break;",
+                  "                }",
+                  "            }",
+                  "        }",
+                  "    });",
+                  "}",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(\"The selected owner journey matches the filters\", () => {",
+                  "        const rows = pm.response.json();",
+                  "        pm.expect(rows.some(row => row.id === pm.collectionVariables.get(\"journeyId\"))).to.eql(true);",
+                  "        const distances = rows.map(row => row.distanceKm);",
+                  "        pm.expect(distances).to.eql(distances.slice().sort((a, b) => b - a));",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/journeys?TransportationType=Bus&ArrivalFrom=2026-10-01&ArrivalTo=2026-10-31&Page=1&PageSize=5&OrderBy=DistanceKm&Direction=Desc&UserId={{adminFilterUserId}}&StartFrom=2026-10-01&StartTo=2026-10-31",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "journeys"
+              ],
+              "query": [
+                {
+                  "key": "TransportationType",
+                  "value": "Bus"
+                },
+                {
+                  "key": "ArrivalFrom",
+                  "value": "2026-10-01"
+                },
+                {
+                  "key": "ArrivalTo",
+                  "value": "2026-10-31"
+                },
+                {
+                  "key": "Page",
+                  "value": "1"
+                },
+                {
+                  "key": "PageSize",
+                  "value": "5"
+                },
+                {
+                  "key": "OrderBy",
+                  "value": "DistanceKm"
+                },
+                {
+                  "key": "Direction",
+                  "value": "Desc"
+                },
+                {
+                  "key": "UserId",
+                  "value": "{{adminFilterUserId}}"
+                },
+                {
+                  "key": "StartFrom",
+                  "value": "2026-10-01"
+                },
+                {
+                  "key": "StartTo",
+                  "value": "2026-10-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Monthly Statistics",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const vars = pm.collectionVariables;",
+                  "const base = (vars.get(\"baseUrl\") || \"http://localhost:8080\").trim().replace(/\\/+$/, \"\");",
+                  "pm.variables.set(\"baseUrl\", base);",
+                  "pm.variables.set(\"adminToken\", vars.get(\"adminToken\") || \"\");",
+                  "if (!pm.collectionVariables.get(\"adminToken\")) throw new Error(\"Missing adminToken. Run the appropriate login or setup request first.\");"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const rows = pm.response.json();",
+                  "    const param = key => {",
+                  "        const p = pm.request.url.query.all().find(q => !q.disabled && q.key === key);",
+                  "        return p ? pm.variables.replaceIn(String(p.value)) : \"\";",
+                  "    };",
+                  "    pm.test(\"Results include X-Total-Count and respect PageSize\", () => {",
+                  "        pm.expect(rows).to.be.an(\"array\");",
+                  "        const header = pm.response.headers.get(\"X-Total-Count\") || \"\";",
+                  "        pm.expect(header).to.match(/^\\d+$/);",
+                  "        const page = Number(param(\"Page\") || 1);",
+                  "        const size = Number(param(\"PageSize\") || 20);",
+                  "        const count = Number(header);",
+                  "        pm.expect(rows.length).to.eql(Math.min(size, Math.max(0, count - (page - 1) * size)));",
+                  "    });",
+                  "    pm.test(\"Report contains one positive total per user on the page\", () => {",
+                  "        const users = rows.map(row => row.userId);",
+                  "        pm.expect(new Set(users).size).to.eql(rows.length);",
+                  "        rows.forEach(row => {",
+                  "            pm.expect(row.userId).to.be.a(\"string\").and.not.empty;",
+                  "            pm.expect(row.totalDistanceKm).to.be.above(0);",
+                  "        });",
+                  "        if (param(\"OrderBy\").toLowerCase() === \"totaldistancekm\") {",
+                  "            const desc = param(\"Direction\").toLowerCase() !== \"asc\";",
+                  "            const totals = rows.map(row => row.totalDistanceKm);",
+                  "            const sorted = totals.slice().sort((a, b) => desc ? b - a : a - b);",
+                  "            pm.expect(totals).to.eql(sorted);",
+                  "        }",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/statistics/monthly?Year=2026&Month=10&Page=1&PageSize=10&OrderBy=TotalDistanceKm&Direction=Desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "statistics",
+                "monthly"
+              ],
+              "query": [
+                {
+                  "key": "Year",
+                  "value": "2026"
+                },
+                {
+                  "key": "Month",
+                  "value": "10"
+                },
+                {
+                  "key": "Page",
+                  "value": "1"
+                },
+                {
+                  "key": "PageSize",
+                  "value": "10"
+                },
+                {
+                  "key": "OrderBy",
+                  "value": "TotalDistanceKm"
+                },
+                {
+                  "key": "Direction",
+                  "value": "Desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "authEmail",
+      "value": ""
+    },
+    {
+      "key": "authPassword",
+      "value": ""
+    },
+    {
+      "key": "expiresAt",
+      "value": ""
+    },
+    {
+      "key": "revokedToken",
+      "value": ""
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "journeysCreatedId",
+      "value": ""
+    },
+    {
+      "key": "deletedJourneyId",
+      "value": ""
+    },
+    {
+      "key": "journeyId",
+      "value": ""
+    },
+    {
+      "key": "recipientId",
+      "value": ""
+    },
+    {
+      "key": "recipientEmail",
+      "value": ""
+    },
+    {
+      "key": "recipientPassword",
+      "value": ""
+    },
+    {
+      "key": "recipientToken",
+      "value": ""
+    },
+    {
+      "key": "recipientExpiresAt",
+      "value": ""
+    },
+    {
+      "key": "previousPublicLinkUrl",
+      "value": ""
+    },
+    {
+      "key": "publicLinkUrl",
+      "value": ""
+    },
+    {
+      "key": "publicLinkJourneyId",
+      "value": ""
+    },
+    {
+      "key": "revokedPublicLinkUrl",
+      "value": ""
+    },
+    {
+      "key": "adminPassword",
+      "value": ""
+    },
+    {
+      "key": "adminEmail",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "adminExpiresAt",
+      "value": ""
+    },
+    {
+      "key": "adminFilterUserId",
+      "value": ""
+    },
+    {
+      "key": "adminTestUserId",
+      "value": ""
+    },
+    {
+      "key": "adminTestEmail",
+      "value": ""
+    },
+    {
+      "key": "adminTestPassword",
+      "value": ""
+    },
+    {
+      "key": "adminTestToken",
+      "value": ""
+    },
+    {
+      "key": "adminTestExpiresAt",
+      "value": ""
+    },
+    {
+      "key": "adminTestRegistrationId",
+      "value": ""
+    },
+    {
+      "key": "rewardUserId",
+      "value": ""
+    },
+    {
+      "key": "rewardEmail",
+      "value": ""
+    },
+    {
+      "key": "rewardPassword",
+      "value": ""
+    },
+    {
+      "key": "rewardToken",
+      "value": ""
+    },
+    {
+      "key": "rewardExpiresAt",
+      "value": ""
+    },
+    {
+      "key": "rewardDay",
+      "value": ""
+    },
+    {
+      "key": "rewardNextDay",
+      "value": ""
+    },
+    {
+      "key": "reward20Id",
+      "value": ""
+    },
+    {
+      "key": "rewardExtraId",
+      "value": ""
+    },
+    {
+      "key": "rewardSameId",
+      "value": ""
+    },
+    {
+      "key": "rewardNextId",
+      "value": ""
+    },
+    {
+      "key": "rewardTriggerId",
+      "value": ""
+    },
+    {
+      "key": "authUserId",
+      "value": ""
+    },
+    {
+      "key": "bearer_token_0b1z",
+      "secret": true
+    }
+  ]
+}
