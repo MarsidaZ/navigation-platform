@@ -1,5 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <Compile Include="../../BuildingBlocks/Messaging/*.cs" Link="Messaging/%(Filename)%(Extension)" />
+    <PackageReference Include="RabbitMQ.Client" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
     <ProjectReference Include="../Navigation.Rewards.Domain/Navigation.Rewards.Domain.csproj" />
     <ProjectReference Include="../Navigation.Rewards.Application/Navigation.Rewards.Application.csproj" />
     <ProjectReference Include="../../BuildingBlocks/Navigation.Contracts/Navigation.Contracts.csproj" />

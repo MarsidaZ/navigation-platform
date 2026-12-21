@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <ItemGroup>
+    <Compile Include="../../BuildingBlocks/Observability/*.cs" Link="Observability/%(Filename)%(Extension)" />
+    <PackageReference Include="Serilog.AspNetCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
     <ProjectReference Include="../Navigation.Rewards.Application/Navigation.Rewards.Application.csproj" />
     <ProjectReference Include="../Navigation.Rewards.Infrastructure/Navigation.Rewards.Infrastructure.csproj" />
   </ItemGroup>
