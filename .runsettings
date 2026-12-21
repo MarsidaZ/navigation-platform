@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <!-- Match the backend scope of tests/coverage.runsettings when analyzing coverage in Visual Studio. -->
+      <DataCollector friendlyName="Code Coverage" uri="datacollector://Microsoft/CodeCoverage/2.0" enabled="false">
+        <Configuration>
+          <IncludeTestAssembly>false</IncludeTestAssembly>
+          <CodeCoverage>
+            <SkipAutoProperties>false</SkipAutoProperties>
+            <ModulePaths>
+              <Include>
+                <ModulePath>(^|.*[\\/])Navigation\.[^\\/]+\.dll$</ModulePath>
+              </Include>
+              <Exclude>
+                <ModulePath>(^|.*[\\/])Navigation\.[^\\/]*Tests\.dll$</ModulePath>
+              </Exclude>
+            </ModulePaths>
+            <Sources>
+              <Exclude>
+                <Source>(^|.*[\\/])Migrations[\\/][^\\/]+\.cs$</Source>
+              </Exclude>
+            </Sources>
+          </CodeCoverage>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

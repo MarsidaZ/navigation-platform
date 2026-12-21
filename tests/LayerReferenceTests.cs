@@ -6,7 +6,7 @@ namespace Navigation.Tests;
 public sealed class LayerReferenceTests
 {
     [Fact]
-    public void ServiceProjectsKeepTheirDependenciesInsideTheBoundary()
+    public void LayersRespectDependencyRules()
     {
         string service = typeof(LayerReferenceTests).Assembly.GetName().Name!.Split('.')[1];
         string host = service == "Rewards" ? "Worker" : "Api";
