@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872" height="250" viewBox="0 0 872 250" role="img" aria-labelledby="title description">
+  <title id="title">Navigation Platform architecture</title>
+  <desc id="description">YARP routes HTTP requests to Identity and Journeys. Journeys checks sessions and recipients with Identity. RabbitMQ delivers journey events to Rewards and daily goal events back to Journeys. Identity publishes account status changes.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font: 15px Arial, sans-serif; fill: #334155; text-anchor: middle }
+      .services text { font-size: 17px; font-weight: bold; fill: #1f2937 }
+      .services rect { fill: #f8fafc; stroke: #64748b; stroke-width: 1.4 }
+      .links path { fill: none; stroke: #475569; stroke-width: 1.5; marker-end: url(#arrow) }
+      .events path { stroke-dasharray: 6 4 }
+    </style>
+  </defs>
+  <rect width="872" height="250" fill="white"/>
+  <g class="services">
+    <rect x="16" y="16" width="164" height="52"/>
+    <text x="98" y="48">YARP gateway</text>
+    <rect x="358" y="16" width="156" height="52"/>
+    <text x="436" y="48">Identity API</text>
+    <rect x="16" y="160" width="164" height="74"/>
+    <text x="98" y="203">Journeys API</text>
+    <rect x="358" y="160" width="156" height="74"/>
+    <text x="436" y="203">RabbitMQ</text>
+    <rect x="692" y="160" width="164" height="74"/>
+    <text x="774" y="203">Rewards worker</text>
+  </g>
+  <g class="links">
+    <path d="M180 42H357"/>
+    <text x="269" y="34">HTTP</text>
+    <path d="M57 68V159"/>
+    <text x="86" y="119">HTTP</text>
+    <path d="M139 160V112H395V69"/>
+    <text x="267" y="103">Session and user checks</text>
+  </g>
+  <g class="links events">
+    <path d="M477 68V159"/>
+    <text x="559" y="119">UserStatusChanged</text>
+    <path d="M180 178H357"/>
+    <text x="269" y="150">JourneyCreated</text>
+    <text x="269" y="169">JourneyDeleted</text>
+    <path d="M514 178H691"/>
+    <path d="M692 216H515"/>
+    <text x="603" y="207">DailyGoalAchieved</text>
+    <path d="M358 216H181"/>
+  </g>
+</svg>
