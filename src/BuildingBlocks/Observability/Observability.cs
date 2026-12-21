@@ -7,7 +7,7 @@ namespace Navigation.Observability;
 internal static class Observability
 {
     public static void AddObservability(this WebApplicationBuilder builder)
-    {        
+    {
         builder.Logging.ClearProviders();
         builder.Services.AddSerilog(
             (_, logger) => logger
