@@ -6,14 +6,94 @@ permissions:
   contents: read
 
 jobs:
-  foundation:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
-      - run: dotnet restore NavigationPlatform.slnx
-      - run: dotnet build NavigationPlatform.slnx --configuration Release --no-restore
-      - run: dotnet test NavigationPlatform.slnx --configuration Release --no-build
+      - name: Restore packages and local tools
+        run: |
+          dotnet tool restore
+          dotnet restore NavigationPlatform.slnx
+      - name: Build with Roslyn and StyleCop
+        run: dotnet build NavigationPlatform.slnx -c Release --no-restore -warnaserror
+      - name: Check for missing migrations
+        shell: bash
+        run: |
+          for service in Identity Journeys Rewards; do
+            host=Api
+            if [[ "$service" == Rewards ]]; then host=Worker; fi
+            base="src/$service/Navigation.$service"
+            dotnet ef migrations has-pending-model-changes --project "$base.Infrastructure" --startup-project "$base.$host" --configuration Release --no-build
+          done
+      - name: Run tests and enforce backend coverage above 70 percent
+        shell: pwsh
+        run: ./tests/Measure-Coverage.ps1
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-coverage
+          path: artifacts/coverage/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Generate ephemeral configuration
+        shell: pwsh
+        run: ./docker/Initialize-Environment.ps1
+      - name: Build and start the stack
+        run: |
+          docker compose config --quiet
+          docker compose up -d --build --wait --wait-timeout 180
+      - name: Exercise the running services through YARP
+        shell: pwsh
+        run: ./tests/Smoke.ps1
+      - name: Tag the exact images exercised by the smoke test
+        shell: bash
+        run: |
+          images=()
+          for service in gateway identity journeys rewards; do
+            tag="ghcr.io/${GITHUB_REPOSITORY,,}/$service:$GITHUB_SHA"
+            docker image tag "$(docker compose images -q "$service")" "$tag"
+            images+=("$tag")
+          done
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]]; then
+            docker image save -o "$RUNNER_TEMP/images.tar" "${images[@]}"
+          fi
+      - name: Transfer verified images to the publishing job
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: verified-images
+          path: ${{ runner.temp }}/images.tar
+          retention-days: 1
+          if-no-files-found: error
+      - name: Stop the disposable CI stack
+        if: always() && hashFiles('.env') != ''
+        run: docker compose down --volumes
+
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: verified-images
+      - name: Load and publish verified images to GHCR
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          docker image load -i images.tar
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for service in gateway identity journeys rewards; do
+            docker push "ghcr.io/${GITHUB_REPOSITORY,,}/$service:$GITHUB_SHA"
+          done
