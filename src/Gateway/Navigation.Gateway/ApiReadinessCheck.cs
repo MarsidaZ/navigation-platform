@@ -11,21 +11,24 @@ internal sealed class ApiReadinessCheck(IProxyConfigProvider proxy, IHttpClientF
     {
         using var client = clients.CreateClient("Readiness");
         var clusters = proxy.GetConfig().Clusters;
-        foreach (var name in new[] { "identity", "journeys" })
+        var hasDegradedApi = false;
+        foreach (var clusterId in new[] { "identity", "journeys" })
         {
-            var cluster = clusters.SingleOrDefault(item => item.ClusterId == name);
+            var cluster = clusters.SingleOrDefault(item => item.ClusterId == clusterId);
             if (cluster?.Destinations is null || !cluster.Destinations.TryGetValue("primary", out var destination))
             {
-                return HealthCheckResult.Unhealthy($"Missing destination for {name}.");
+                return HealthCheckResult.Unhealthy($"Missing destination for {clusterId}.");
             }
 
             using var response = await client.GetAsync(new Uri(new Uri(destination.Address), "readyz"), cancellationToken);
             if (!response.IsSuccessStatusCode)
             {
-                return HealthCheckResult.Unhealthy($"{name} is unavailable.");
+                return HealthCheckResult.Unhealthy($"{clusterId} is unavailable.");
             }
+
+            hasDegradedApi |= await response.Content.ReadAsStringAsync(cancellationToken) == "Degraded";
         }
 
-        return HealthCheckResult.Healthy();
+        return hasDegradedApi ? HealthCheckResult.Degraded() : HealthCheckResult.Healthy();
     }
 }

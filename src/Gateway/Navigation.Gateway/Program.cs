@@ -1,6 +1,6 @@
 using System.Threading.RateLimiting;
-using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.RateLimiting;
+using Navigation.Observability;
 
 namespace Navigation.Gateway;
 
@@ -9,6 +9,8 @@ public sealed class Program
     public static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
+        builder.AddObservability();
         var proxy = builder.Configuration.GetRequiredSection("ReverseProxy");
         builder.Services.AddReverseProxy().LoadFromConfig(proxy);
         builder.Services.AddRateLimiter(options =>
@@ -23,17 +25,16 @@ public sealed class Program
                     QueueLimit = 0,
                 }));
         });
-        builder.Services.AddProblemDetails();
-        builder.Services.AddHttpClient("Readiness", client => client.Timeout = TimeSpan.FromSeconds(2));
+        builder.Services.AddHttpClient("Readiness", client => client.Timeout = TimeSpan.FromSeconds(3))
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
         builder.Services.AddHealthChecks()
-            .AddCheck<ApiReadinessCheck>("apis");
+            .AddCheck<ApiReadinessCheck>("apis", timeout: TimeSpan.FromSeconds(4));
 
         var app = builder.Build();
-        app.UseStatusCodePages();
+        app.UseObservability();
         app.UseRouting();
         app.UseRateLimiter();
-        app.MapHealthChecks("/healthz", new HealthCheckOptions { Predicate = _ => false });
-        app.MapHealthChecks("/readyz");
+        app.MapGet("/swagger", () => Results.Redirect("/swagger/identity/index.html"));
         app.MapReverseProxy();
         app.Run();
     }

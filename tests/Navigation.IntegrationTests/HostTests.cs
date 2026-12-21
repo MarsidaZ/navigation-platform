@@ -35,13 +35,15 @@ public sealed class HostTests(IdentityFixture identity)
     }
 
     [Fact]
-    public async Task GatewayOnlyRoutesApprovedPublicPrefixes()
+    public async Task GatewayExposesOnlyPublicRoutes()
     {
         await using var gateway = new WebApplicationFactory<Gateway.Program>();
         using var gatewayClient = gateway.CreateClient();
         var proxy = gateway.Services.GetRequiredService<IProxyConfigProvider>().GetConfig();
         var routes = proxy.Routes.ToDictionary(route => route.Match.Path!, route => route.ClusterId);
-        Assert.Equal(7, routes.Count);
+        Assert.Equal(9, routes.Count);
+        Assert.Equal("identity", routes["/swagger/identity/{**rest}"]);
+        Assert.Equal("journeys", routes["/swagger/journeys/{**rest}"]);
         Assert.Equal("identity", routes["/api/auth/login"]);
         Assert.Equal("identity", routes["/api/auth/{**rest}"]);
         Assert.Equal("identity", routes["/admin/users/{**rest}"]);
@@ -54,7 +56,7 @@ public sealed class HostTests(IdentityFixture identity)
     }
 
     [Fact]
-    public async Task MissingApiFailsReadinessButPreservesLiveness()
+    public async Task ApiOutageFailsReadinessOnly()
     {
         await using var gateway = new WebApplicationFactory<Gateway.Program>()
             .WithWebHostBuilder(builder =>
